@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f1c17">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1245,6 +1245,148 @@ i.plant .v28ic{width:100%;height:100%}
 .dgi svg{width:30px;height:30px;display:block}
 #app[data-th=kamu] .acts .gh{background:#c3cabd;color:#232b27}
 .lk{max-width:46%;white-space:normal}
+/* v0.42 iOS uygulama hissi: sabit kabuk, iç kaydırma, safe-area */
+html,body{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  margin:0;
+  background:#1f1c17;
+  touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
+}
+
+button,a,input,select,textarea,[role="button"],.ev,.blank,.cell{
+  touch-action:manipulation;
+}
+
+button,a,[role="button"]{
+  -webkit-tap-highlight-color:transparent;
+}
+
+#app{
+  position:relative;
+  height:100dvh;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  box-sizing:border-box;
+}
+
+#app>*{
+  flex-shrink:0;
+}
+
+.desk{
+  flex:1 0 auto;
+  padding:12px 12px 100px;
+}
+
+/* Ana menü ve tam ekran görünümler #app içinde düzgün kaysın */
+.home,.opts,.scn,.shop{
+  min-height:100%;
+  box-sizing:border-box;
+}
+
+/* Kendi içinde kayan alanlar: zincirleme kaydırmayı kes */
+.tabs,.otabs,.lotab,.tstrip,.wbody,.notlar{
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Modallar ve açılır pencereler */
+.ghm,.dkpop,.pmn,.shout,.tipc,.how25{
+  overscroll-behavior:contain;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  box-sizing:border-box;
+}
+
+.ghs,.pmn .pms,.shout .box,.tipk,.how25 .hw{
+  max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Safe-area: sabit alt öğeler ve üst şeritler */
+#toast{
+  bottom:calc(96px + env(safe-area-inset-bottom));
+}
+
+.dkfab,.v21pz{
+  bottom:calc(104px + env(safe-area-inset-bottom));
+}
+
+.v37strip{
+  top:env(safe-area-inset-top);
+}
+/* v0.42: meet / cv iki görünümlü akış ve kaydırma stilleri */
+
+/* meet görünümü: tam ekran aday sahnesi */
+#app[data-view=meet] .desk,
+#app[data-view=meet] .acts,
+#app[data-view=meet] #v37s{display:none}
+
+#app[data-view=meet] .hud{flex:none}
+/* tam ekran aday: arka plan altta (%62), üstü duvar rengi; aday büyük, tezgah sabit yükseklik */
+#app[data-view=meet] .scene{flex:1 1 auto;min-height:300px;aspect-ratio:auto;background:none;--ch:110px;--wall:#f1e6ff}
+#app[data-th=holding][data-view=meet] .scene{--wall:#8a5a38}
+#app[data-th=kamu][data-view=meet] .scene{--wall:#e1ecd9}
+#app[data-th=kurumsal][data-view=meet] .scene{--wall:#e6ebf1}
+#app[data-view=meet] .scene::before{content:'';position:absolute;inset:0;background:var(--wall);filter:saturate(.75) contrast(.7) brightness(1.07)}
+#app[data-view=meet] .scene>svg{top:auto;bottom:0;height:62%}
+#app[data-view=meet] .scene .person:not(.outL):not(.outR){left:8%;width:84%}
+#app[data-view=meet] .scene .person.outL,#app[data-view=meet] .scene .person.outR{width:84%}
+#app[data-view=meet] .scene .person.outL{left:-95%}
+#app[data-view=meet] .scene .bodyv{bottom:calc(var(--ch) - 75px)}
+#app[data-view=meet] .scene .hands{bottom:calc(var(--ch) - 32px)}
+#app[data-view=meet] .scene .counter{height:var(--ch)}
+#app[data-view=meet] .scene .bubble{top:4%;left:5%;width:84%;font-size:17px;line-height:1.3;padding:11px 14px}
+#app[data-view=meet] .scene .bubble::before,#app[data-view=meet] .scene .bubble::after{display:none}
+#app[data-view=meet] .scene .stamp{z-index:10}
+
+.v42bar{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--floor);border-top:var(--edgetop)}
+.v42bar .v42open{margin-top:0}
+#app.v42busy .v42bar{opacity:.4;pointer-events:none}
+
+/* cv görünümü: kompakt HUD + sabit şerit + kaydırılabilir masa */
+#app[data-view=cv] .scene,
+#app[data-view=cv] .v42bar{display:none}
+
+#app[data-view=cv] .hud{padding:6px 10px}
+#app[data-view=cv] .hud .r2,
+#app[data-view=cv] .hud .r3{margin-top:4px}
+
+#app[data-view=cv] #v37s.v37strip{position:sticky;top:0;left:auto;right:auto;z-index:30;transform:none;pointer-events:auto;cursor:pointer;max-width:none;width:100%;margin:0;box-shadow:none;border-bottom:var(--ln) solid var(--lc);background:var(--cardbg);color:var(--ink)}
+
+#app[data-view=cv] .desk{touch-action:pan-y;overflow-x:clip}
+#app[data-view=cv] #paper.stack{will-change:transform}
+
+/* yatay kaydırma damgası */
+.v42badge{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) rotate(-12deg);padding:6px 16px;border:4px solid;border-radius:var(--r1);font:800 28px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.04em;pointer-events:none;z-index:20;background:rgba(255,255,255,.94);opacity:0}
+.v42badge.yes{color:#1d8a4c;border-color:#1d8a4c}
+.v42badge.no{color:#c8352b;border-color:#c8352b}
+
+/* ilk gün kaydırma ipucu */
+.v42hint{display:none;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;padding:8px 12px;border:var(--ln) solid var(--lc);border-radius:var(--r1);background:var(--cardbg);color:var(--ink);font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+#app[data-view=cv] .v42hint{display:flex}
+
+@media (max-height:700px){
+ #app[data-view=meet] .scene{--ch:88px;min-height:260px}
+ #app[data-view=meet] .scene .person:not(.outL):not(.outR){left:17%;width:66%}
+ #app[data-view=meet] .scene .bodyv{bottom:calc(var(--ch) - 60px)}
+ #app[data-view=meet] .scene .bubble{font-size:15px;padding:8px 10px}
+ .v42bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+ .v42bar .v42open{min-height:48px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -2127,10 +2269,9 @@ function renderGece(app){
   if(S.afterPost=='accuse'||S.afterPost=='end'){S.screen=S.afterPost;render();scrollTo(0,0)}
   else newDay(S.day+1)};
 }
-let v37IO=null; /* v0.37 */
-function render(){if(v37IO){v37IO.disconnect();v37IO=null} /* v0.37 */v15FabHide();setTimeout(v20TipCheck,90); /* v0.20 */{const md=document.querySelector('#app .mailday'),wb=md&&md.querySelector('.wbody');v16Sc=wb?{k:md.dataset.k,t:wb.scrollTop}:null} /* v0.16: e-posta kaydırması korunur */ /* v0.15: masaüstü butonu yalnızca oyun ekranında */
+function render(){v42Cleanup();v15FabHide();setTimeout(v20TipCheck,90); /* v0.20 */{const md=document.querySelector('#app .mailday'),wb=md&&md.querySelector('.wbody');v16Sc=wb?{k:md.dataset.k,t:wb.scrollTop}:null} /* v0.16: e-posta kaydırması korunur */ /* v0.15: masaüstü butonu yalnızca oyun ekranında */
  const _sm={birebir:'cikis',summary:'cikis',aksam:'gece',aksev:'gece'};if(S&&_sm[S.screen])S.screen=_sm[S.screen];
- const app=$('#app');stopClock();app.dataset.th=(S.si==null||['menu','shop','skills','home','opts','ach','masa','dres','album','sonsuz','eres'].includes(S.screen)) /* v0.19 */?'':sc().id;app.classList.toggle('gozon',sk('goz',1)||own('kurs_belge'));
+ const app=$('#app');stopClock();if(!S||S.screen!='play')delete app.dataset.view;app.dataset.th=(S.si==null||['menu','shop','skills','home','opts','ach','masa','dres','album','sonsuz','eres'].includes(S.screen)) /* v0.19 */?'':sc().id;app.classList.toggle('gozon',sk('goz',1)||own('kurs_belge'));
  if(S.screen=='shop'){renderShop(app);return}
  if(S.screen=='skills'){renderSkills(app);return}
  if(S.screen=='home'){renderHome(app);return} // v0.19: ana menü
@@ -2158,7 +2299,9 @@ function render(){if(v37IO){v37IO.disconnect();v37IO=null} /* v0.37 */v15FabHide
  if(S.screen=='play'){
   const c=S.list[S.i],hasDoc=Z.kpssDoc||c.cert;
   // v0.9: yeni aday gelince sabırsızlık sayacı ve sekme tepkileri sıfırlanır
-  if(S.cid!=c.id){S.cid=c.id;S.cStart=S.min;S.imp=0;S.seen={};S.cT0=performance.now();S.cM0=S.min; /* v0.39 */ /* v0.10: log için aday süresi */S.autoOk=(S.streak||0)>=6?(()=>{const e=c.ev||[];if(v21Tab('ref')&&!c.refBad&&!e.includes('reftxt'))return'ref';if(!e.some(x=>/^(d(dept|foto|gno|grad|name|uni)|seal)$/.test(x)))return'dip';return null})():null; /* v0.39 */if(c.tells==null)c.tells=sk('kulak',1)||Math.random()<.7}
+  if(S.cid!=c.id){S.cid=c.id;S.view='meet';S.cvSeen=false;S.cStart=S.min;S.imp=0;S.seen={};S.cT0=performance.now();S.cM0=S.min; /* v0.39 */ /* v0.10: log için aday süresi */S.autoOk=(S.streak||0)>=6?(()=>{const e=c.ev||[];if(v21Tab('ref')&&!c.refBad&&!e.includes('reftxt'))return'ref';if(!e.some(x=>/^(d(dept|foto|gno|grad|name|uni)|seal)$/.test(x)))return'dip';return null})():null; /* v0.39 */if(c.tells==null)c.tells=sk('kulak',1)||Math.random()<.7}
+  if(S.view!='meet'&&S.view!='cv')S.view='meet';
+  app.dataset.view=S.view;
   const tabs=[['cv','CV'],['dip','Diploma'],['ref','Referans']].concat(hasDoc?[['doc',Z.kpssDoc?'KPSS':'Sertifika']]:[]).concat(S.mys?[['dosya','Dosya']]:[]).filter(t=>v21Tab(t[0])); /* v0.36 */
   if(!tabs.some(t=>t[0]==S.tab))S.tab='cv';
   if(S.nzQ&&S.nzQ.until==null)S.nzQ.until=S.min+40; /* v0.36 */
@@ -2168,19 +2311,20 @@ function render(){if(v37IO){v37IO.disconnect();v37IO=null} /* v0.37 */v15FabHide
   const ikm=(S.streak||0)>=6,overB=c.overBudget||(c.sal||0)>v39SalCap(),canQ=!c.torpil&&!c.round&&!c.gray&&!c.star&&!c.sp&&!c.noOffer&&v21On('offer')&&!overB; /* v0.39 */
   app.innerHTML=hudHtml()+`<div class="v37strip" id="v37s"><div class="sb">${bust(c.L,v9Mood(c))}</div><span class="st"></span><span class="v37c">${clockTxt()}</span></div>`+sceneHtml(`<div class="bubble" id="bub">${bubbleHtml(c)}</div>${v9Office()}${c.side?`<div class="sidek">${person(c.side,'h')}</div>`:''}<div class="person in" id="pp">${ppHtml(c,v9Mood(c))}</div>
    <div class="queue" aria-label="Kapıda bekleyenler">${v36QHtml(qcol)}</div>`)+
-  `<div class="desk${ikm?' ikm':''}">${S.dtype=='final'?`<div class="v40fin">Yönetim Kurulu final seçimi · Aday ${S.i+1}/${S.list.length}</div>`:''}${S.flash?`<div class="v36pi${S.flash.done?' ok':S.flash.fail?' bad':''}">${S.flash.fail?'✕ ':S.flash.done?'✓ ':''}${esc(v39FlashTxt())}</div>`:''}${ikm?`<div class="ikmb">İK Makinesi ×${S.streak}</div>`:''}${c.tut&&!S.tutHit?'<div class="lurehint" id="lh">Çelişen bilgiye dokun (kural ↔ CV).</div>':''}<div id="exw">${S.canAsk&&!S.askedEx&&!c.tut?'<button class="exb" data-ex="1">Bunu açıkla · 5 dk</button>':''}</div>${c.sp?spCard(c):''}${v19Strip() /* v0.19: ekip morali */}${v36Chips(c) /* v0.36 */}<div class="v36koz" id="v36koz">${v36KozHtml()}</div><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${S.tab==k}">${l}${S.autoOk===k?' ✓':''}${v9Cnt(c,k)}${k=='dosya'&&S.mys?` <span class="cnt z">${S.mys.found.length}/3</span>`:''}${k=='cv'&&(c.torpil||c.round||c.re)?'<span class="dot"></span>':''}</button>`).join('')}</div>
+  `<div class="v42bar"><button class="btn v42open" id="v42open">${S.cvSeen?"CV'ye dön":"CV'yi aç"}</button></div>`+
+  `<div class="desk${ikm?' ikm':''}">${S.dtype=='final'?`<div class="v40fin">Yönetim Kurulu final seçimi · Aday ${S.i+1}/${S.list.length}</div>`:''}${S.flash?`<div class="v36pi${S.flash.done?' ok':S.flash.fail?' bad':''}">${S.flash.fail?'✕ ':S.flash.done?'✓ ':''}${esc(v39FlashTxt())}</div>`:''}${ikm?`<div class="ikmb">İK Makinesi ×${S.streak}</div>`:''}${c.tut&&!S.tutHit?'<div class="lurehint" id="lh">Çelişen bilgiye dokun (kural ↔ CV).</div>':''}<div id="exw">${S.canAsk&&!S.askedEx&&!c.tut?'<button class="exb" data-ex="1">Bunu açıkla · 5 dk</button>':''}</div>${c.sp?spCard(c):''}${v19Strip() /* v0.19: ekip morali */}${v36Chips(c) /* v0.36 */}<div class="v36koz" id="v36koz">${v36KozHtml()}</div>${v42HintNeeded()?'<div class="v42hint" id="v42hint">← Sola kaydır: reddet · Sağa kaydır: işe al →</div>':''}<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${S.tab==k}">${l}${S.autoOk===k?' ✓':''}${v9Cnt(c,k)}${k=='dosya'&&S.mys?` <span class="cnt z">${S.mys.found.length}/3</span>`:''}${k=='cv'&&(c.torpil||c.round||c.re)?'<span class="dot"></span>':''}</button>`).join('')}</div>
   <div class="stack" id="paper">${paper(c,S.tab)}</div></div>
   <div class="acts"><div><button class="no" id="bn">REDDET</button>${c.round?'<button class="gh rd" id="bg">Bir tur<br>daha</button>':'<button class="gh" id="bg">Ghostla</button>'}<button class="yes" id="by">İŞE AL</button></div></div>${v9Overlay()}`; /* v0.39 */
-  {const st=$('#v37s'),scEl=app.querySelector('.scene');if(st){st.onclick=()=>scrollTo({top:0,behavior:'smooth'})}if(st&&scEl&&typeof IntersectionObserver!='undefined'){v37IO=new IntersectionObserver(es=>{const show=!es[0].isIntersecting&&matchMedia('(max-width: 760px)').matches;if(show){const h=app.querySelector('.hud'),r=h?h.getBoundingClientRect():null;st.style.top=(r?Math.max(0,Math.round(r.bottom)):0)+'px';const b=$('#bub'),tx=b?(([...b.childNodes].map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).pop())||''):'',txEl=st.querySelector('.st'),ckEl=st.querySelector('.v37c');if(txEl)txEl.textContent=tx.length>60?tx.slice(0,59)+'…':tx;if(ckEl)ckEl.textContent=clockTxt()}st.classList.toggle('on',show)});v37IO.observe(scEl)}} /* v0.37 */
   bindCommon();
   v36BindKoz(); /* v0.36 */
   app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{sfx('paper');S.tab=b.dataset.t;$('#paper').innerHTML=paper(c,S.tab);app.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));v9TabReact(c)});
   {const rc=app.querySelector('.rchips');if(rc)rc.addEventListener('click',onTap)} /* v0.36 */
-  $('#exw').addEventListener('click',e=>{if(!e.target.closest('[data-ex]')||busy||S.askedEx)return;S.askedEx=true;S.min+=5;updClock();refreshHud();$('#exw').innerHTML='';clearTimeout(blurtT);c.exAns=c.excuse||v9ExcLine(c,S.canAsk||c.ev[0]);$('#bub').innerHTML=bubbleHtml(c);setPose(c,c.excuse?'n':'e');sfx(c.excuse?'pop':'gulp')});
+  $('#exw').addEventListener('click',e=>{if(!e.target.closest('[data-ex]')||busy||S.askedEx)return;S.askedEx=true;S.min+=5;updClock();refreshHud();$('#exw').innerHTML='';clearTimeout(blurtT);c.exAns=c.excuse||v9ExcLine(c,S.canAsk||c.ev[0]);$('#bub').innerHTML=bubbleHtml(c);setPose(c,c.excuse?'n':'e');sfx(c.excuse?'pop':'gulp');v42SetView('meet')});
   app.querySelector('.scene').addEventListener('click',e=>{if(e.target.closest('[data-clue]'))return v9ClueTap(c); /* v0.10 */if(e.target.closest('[data-ask]')){if(busy)return;S.second[c.id]=1;S.min+=10;sfx('pop');$('#bub').innerHTML=bubbleHtml(c);updClock();return}{const o=e.target.closest('[data-ivo]');if(o){v31Enter(c);return}const t=e.target.closest('[data-ivt]');if(t){v30IvPick(c,t.dataset.ivt);return}} /* v0.30 */onTap(e)});$('#paper').addEventListener('click',e=>{const gb=e.target.closest('[data-gray]');if(gb){if(busy||c.grayPick!=null)return;c.grayPick=gb.dataset.gray;if(c.grayPick=='obey'){applyFx({patron:3});sfx('pop');toast('Patronun gizli talebini not aldın. (+3 Patron)','gm')}else{applyFx({patron:-3});CAR.pp=(CAR.pp||0)+2;carSave();sfx('ding');toast('Yasa dışı talebi reddettin. (-3 Patron, +2 PP)','ok')}$('#paper').innerHTML=paper(c,S.tab);refreshHud();return}if(e.target.closest('[data-call]'))return callRef();if(e.target.closest('[data-clue]'))return v9ClueTap(c);if(e.target.closest('[data-lens]')){S.lens=!S.lens;sfx('paper');$('#paper').innerHTML=paper(c,S.tab);return}if(e.target.closest('[data-goz]')){S.gozUse=c.id;sfx('ding');$('#paper').innerHTML=paper(c,S.tab);return}onTap(e)});
   app.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>v9SpPick(c,+b.dataset.spc)); // v0.9: özel aday seçimi
   { /* v0.10: UV lamba basılı tutulunca */const pa=$('#paper'),off=()=>{const sh=pa.querySelector('.sheet.uv');if(sh)sh.classList.remove('uv')};pa.addEventListener('pointerdown',e=>{if(e.target.closest('[data-uv]')){e.preventDefault();const sh=pa.querySelector('.sheet');if(sh){sh.classList.add('uv');sfx('uv')}}});['pointerup','pointercancel','pointerleave'].forEach(x=>pa.addEventListener(x,off))}
   $('#by').onclick=()=>canQ?v39HireMenu():decide('hire');$('#bn').onclick=()=>decide('reject');$('#bg').onclick=()=>c.round?decide('round'):v18GhostMenu(); /* v0.39 */ /* v0.18: ghostlamanın yolları */
+  v42InitPlay(c,canQ);
   // v0.9: patron seslenmesi kapanana kadar saat durur; öğretici adayda parlama
   if(S.shout){$('#shok').onclick=()=>{S.shout=false;sfx('pop');const o=$('.shout');if(o)o.remove();startClock()};return}
   if(c.tut&&!S.tutHit)setTimeout(()=>v9Lure(c),1200);
@@ -2518,17 +2662,22 @@ function decide(act){
  /* v0.40: final günü ilk işe alım günü bitirmez */
  if(c.sp){S.log[S.log.length-1].sp=SPX[c.sp].tag;v9SpOut(c,act)} // v0.9: özel aday haberi
  clearTimeout(blurtT);lgCand(); // v0.10: aday başına süre
- const pe=$('#paper'),pp=$('#pp');
- const lv=judged&&right?smul():1; // v0.9: seri yükseldikçe damga güçlenir
- pe.insertAdjacentHTML('beforeend',`<div class="stamp ${h?'y':act=='ghost'?'g':act=='round'?'r':'n'} lv${lv}">${h?'İŞE ALINDI':act=='ghost'?'SİZİ ARAYACAĞIZ':act=='round'?'BİR TUR DAHA':'REDDEDİLDİ'}</div>`);
+ v42SetView('meet');
+ const appEl=$('#app');if(appEl)appEl.classList.add('v42busy');
+ const scEl=document.querySelector('#app .scene')||$('#paper'),pp=$('#pp');
+ const lv=judged&&right?smul():1; // v0.9: seri yükseldçe damga güçlenir
+ scEl.insertAdjacentHTML('beforeend',`<div class="stamp ${h?'y':act=='ghost'?'g':act=='round'?'r':'n'} lv${lv}">${h?'İŞE ALINDI':act=='ghost'?'SİZİ ARAYACAĞIZ':act=='round'?'BİR TUR DAHA':'REDDEDİLDİ'}</div>`);
  sfx(lv>1?'stamp'+lv:'stamp');if(lv>=3){const a=$('#app');a.classList.add('thud');setTimeout(()=>a.classList.remove('thud'),300)}
- pp.innerHTML=person(c.L,mood);pp.classList.remove('in','tap');pp.classList.add('pop');if(mood=='h')setTimeout(()=>pp.classList.add('hop'),300);if(mood=='a')pp.classList.add('mad');
- if(mood=='a'){setTimeout(()=>{const a=$('#app');a.classList.add('shake');sfx('angry');setTimeout(()=>a.classList.remove('shake'),450)},250)}
+ const rx=typeof v42React=='function'?v42React(c.arch,act):{mood,line:''};
+ const rMood=rx.mood||mood;
+ pp.innerHTML=person(c.L,rMood);pp.classList.remove('in','tap');pp.classList.add('pop');if(rMood=='h')setTimeout(()=>pp.classList.add('hop'),300);if(rMood=='a')pp.classList.add('mad');
+ if(rMood=='a'){setTimeout(()=>{const a=$('#app');a.classList.add('shake');sfx('angry');setTimeout(()=>a.classList.remove('shake'),450)},250)}
+ const bub=$('#bub');if(bub&&rx.line)bub.innerHTML=`<strong>${esc(rx.line)}</strong>`;
  msg+=v20Dec(c,act,h,right,judged); /* v0.20 */if(h&&S.quickOffer&&!c.torpil&&!c.noOffer&&v21On('offer'))msg+=' · Standart teklif imzalandı (10 dk)'; /* v0.41 */toast(msg,kind);refreshHud();
- if(h&&!c.torpil&&!c.noOffer&&v21On('offer') /* v0.21 */){if(S.quickOffer){S.quickOffer=false;S.min+=10;updClock();const h0=S.hires[S.hires.length-1],bk=S.ad&&S.ad.promise&&S.ad.promise.find(k=>IT[k]&&IT[k].c>0);if(h0&&bk)h0.broken={k:bk,day:S.day};v13AutoSeat(h0)} /* v0.39 */else{setTimeout(()=>{stopClock();openOffer(c)},950);return}} // v0.9: öğretici adaya teklif yok
+ if(h&&!c.torpil&&!c.noOffer&&v21On('offer') /* v0.21 */){if(S.quickOffer){S.quickOffer=false;S.min+=10;updClock();const h0=S.hires[S.hires.length-1],bk=S.ad&&S.ad.promise&&S.ad.promise.find(k=>IT[k]&&IT[k].c>0);if(h0&&bk)h0.broken={k:bk,day:S.day};v13AutoSeat(h0)} /* v0.39 */else{setTimeout(()=>{stopClock();openOffer(c)},1500);return}} // v0.9: öğretici adaya teklif yok
  if(h&&c.torpil){S.extraNews.push({t:`${Z.boss.name}, ${first(c.name)}'in teklifini kendisi hazırladı: maaş beklentisinin iki katı.`});applyFx({co:-2})}
- setTimeout(()=>{pp.classList.add(h?'outL':'outR');sfx('whoosh')},800);
- setTimeout(advance,1250);
+ setTimeout(()=>{pp.classList.add(h?'outL':'outR');sfx('whoosh')},1500);
+ setTimeout(advance,2100);
 }
 function advance(){
  S.i++;if(S.flash&&!S.flash.done&&!S.flash.fail&&S.flash.id=='early'&&S.min<900&&quotaHires()>=dayQuota(S.day)){v20En(15);CAR.pp=(CAR.pp||0)+3;carSave();v36FlashWin('+15 enerji · +3 PP')} /* v0.40 */
@@ -3558,7 +3707,7 @@ function renderHome(app){const L=v19Last();
   <button class="hb hb2" id="hnew"><b>Yeni oyun</b><small>Senaryo seç</small></button>
   ${v20HomeExtra()}
   <button class="hb hb3" id="hopt"><b>Seçenekler</b><small>Görüntü · ses · dil</small></button>
-  </nav>${v20HomeRow()}${v22HomeRow()}<p class="hfoot">Beta 0.41 · Tüm şirketler ve kişiler kurgusaldır.</p></div>`; /* v0.41 */
+  </nav>${v20HomeRow()}${v22HomeRow()}<p class="hfoot">Beta 0.42 · Tüm şirketler ve kişiler kurgusaldır.</p></div>`; /* v0.41 */
  $('#hcont').onclick=()=>{if(!L)return;v9Resume()};
  $('#hnew').onclick=()=>{sfx('pop');S={screen:'menu',mute:S.mute};render();scrollTo(0,0)};
  $('#hopt').onclick=()=>{sfx('pop');S={screen:'opts',mute:S.mute,optTab:'gor'};render();scrollTo(0,0)};v20HomeBind() /* v0.20 */;v22HomeBind() /* v0.22 */}
@@ -5182,6 +5331,726 @@ Object.assign(AKP,{
 
 /* 9) LKX.maas YENİDEN YAZIMI */
 LKX.maas='İlanda maaş yazmayınca ben de üç katını yazdım, pazarlıkta ortada buluşuruz.';
+
+/* v0.42 aday tepkileri: arketip + sonuç -> {mood, line} */
+var v42React = (function(){
+  'use strict';
+  var last = {};
+
+  var POOL = {
+    kadikoy:{
+      hire:[
+        ['h','Süper, vegana uygun yemek kartı var mı?'],
+        ['h','Moda\'dan feribotla gelirim, sorun olmaz.'],
+        ['h','Tamam, cuma fanzin dağıtımım var ama yetişirim.']
+      ],
+      reject:[
+        ['c','Zaten kurumsal enerji pek bana göre değildi.'],
+        ['s','Kira günüm yaklaşıyor, üzdü ama sağlık olsun.'],
+        ['a','Kıyafet kodu yüzünden mi? Bilmek istiyorum.']
+      ],
+      ghost:[
+        ['c','Görüldü attınız, klasik plaza refleksi.'],
+        ['n','Mail düşmedi sanırım, kooperatiften beklerim.']
+      ],
+      round:[
+        ['e','Yine mi mülakat? Yorgunluktan kahve bitti.'],
+        ['s','Umarım bu sefer zamirleri sormazlar.']
+      ]
+    },
+    npc:{
+      hire:[
+        ['h','Teşekkürler, pazartesi dokuzda masadayım.'],
+        ['h','Harika, MS Office belgelerimi hazırlıyorum.'],
+        ['n','Anlaşıldı, sözleşmeyi maille bekliyorum.']
+      ],
+      reject:[
+        ['s','Anlıyorum, geri bildiriminiz için sağ olun.'],
+        ['c','Kısmet değilmiş, başka ilanlara bakayım.'],
+        ['s','Stres altında da çalışırdım ama sağlık olsun.']
+      ],
+      ghost:[
+        ['n','Olumlu veya olumsuz dönüş bekliyorum.'],
+        ['c','İki hafta oldu, tekrar hatırlatsam mı acaba?']
+      ],
+      round:[
+        ['s','Yeni tur için tekrar hazırlanacağım.'],
+        ['e','Diğer adaylar da dinamik mi acaba?']
+      ]
+    },
+    nepo:{
+      hire:[
+        ['n','Tamam, ofise hangi günler uğramam şart?'],
+        ['n','Babam sevinir, maaşı konuşuruz zaten.'],
+        ['h','Süper, Bodrum\'dan bağlanıp hallederim.']
+      ],
+      reject:[
+        ['a','Babamı arayıp bu kararı tekrar soracağım.'],
+        ['a','Emin misiniz? Soyadımı tekrar okudunuz mu?'],
+        ['c','Neyse, zaten tutkuyla yapacaktım, kaybınız.']
+      ],
+      ghost:[
+        ['a','Bana dönüş yapılmadı mı? İlginç gerçekten.'],
+        ['n','Asistanım mail atar, arada kaynamıştır.']
+      ],
+      round:[
+        ['e','Babam tek görüşmede hallolur demişti ama.'],
+        ['s','Umarım bu turda ofis dışından bağlanırım.']
+      ]
+    },
+    plaza:{
+      hire:[
+        ['h','Harika, ASAP onboarding\'i sync\'leyelim.'],
+        ['h','Süper, stakeholder\'larla hemen align olurum.'],
+        ['n','Tamam, sabah toplantılarına kahve şart yalnız.']
+      ],
+      reject:[
+        ['c','Bu ret bir mail olabilirdi, vaktim gitti.'],
+        ['a','Benchmark\'ınız biraz düşük kaldı sanki.'],
+        ['s','Q4 hedefime ulaşamadım, can sıkıcı oldu.']
+      ],
+      ghost:[
+        ['c','Offline kaldınız sanırım, ping atıyorum.'],
+        ['n','Follow-up maili düştü mü, kontrol edelim.']
+      ],
+      round:[
+        ['e','Takvimim çok sıkışık ama slot açarım.'],
+        ['s','Bu tur bir mail olabilirdi gerçekten.']
+      ]
+    },
+    kripto:{
+      hire:[
+        ['h','Harika, maaşı token olarak konuşur muyuz?'],
+        ['h','Web3 vizyonunuzu beğendim, başlayalım.'],
+        ['n','Tamam, stealth projemle çakışmaz merak etmeyin.']
+      ],
+      reject:[
+        ['a','İki yıla bu şirketi pivot edersiniz görürsünüz.'],
+        ['c','Ayı piyasası zihniyeti, ben HODL devam.'],
+        ['a','Büyük fırsatı kaçırdınız, not ettim.']
+      ],
+      ghost:[
+        ['c','Rug pull gibi sessizlik, alışkınım zaten.'],
+        ['n','NDA yüzünden mi yazmıyorsunuz, normal.']
+      ],
+      round:[
+        ['e','Whitepaper mı getireyim gelecek tura?'],
+        ['s','Bir tur daha mı? Zamanım değerli aslında.']
+      ]
+    },
+    erasmus:{
+      hire:[
+        ['h','Süper, Avrupa çalışma kültürünü getireceğim.'],
+        ['h','Harika, kahve molasında pastel de nata yok mu?'],
+        ['h','Teşekkürler, Lizbon\'dan sonra güzel başlangıç.']
+      ],
+      reject:[
+        ['s','Avrupa\'da böyle reddetmiyorlar, daha nazikler.'],
+        ['c','Burası hâlâ çok katı, Lizbon\'u özledim.'],
+        ['s','Dört dil biliyorum ama yetmedi demek ki.']
+      ],
+      ghost:[
+        ['c','Erasmus maili gibi cevapsız kaldı bu da.'],
+        ['s','Lizbon\'da ertesi gün dönüş yapıyorlardı.']
+      ],
+      round:[
+        ['e','Kaç dilde mülakat yapacağız bu sefer?'],
+        ['s','Yine mi? Orada tek sohbetle bitiyordu.']
+      ]
+    },
+    kpss:{
+      hire:[
+        ['h','Sonunda! Dört yıllık bekleyiş bitti.'],
+        ['h','Allah razı olsun, dershaneye haber vereyim.'],
+        ['h','Çok sevindim, paragraf hızım işe yaradı.']
+      ],
+      reject:[
+        ['s','Denemede ilk yüzdeydim, yine olmadı.'],
+        ['s','Dershanedeki herkes atandı, ben kaldım.'],
+        ['c','Zaten alışkınım, gelecek sınavı beklerim.']
+      ],
+      ghost:[
+        ['s','Açıklanma tarihi yok mu, alışkınım gerçi.'],
+        ['c','Puan açıklandı mı sandım, yine sessizlik.']
+      ],
+      round:[
+        ['e','Sınav heyecanı gibi kalbim küt küt atıyor.'],
+        ['s','Mülakat puanı umarım düşük gelmez.']
+      ]
+    },
+    linkedin:{
+      hire:[
+        ['h','Harika! Bu hikâyeyi hemen paylaşabilir miyim?'],
+        ['h','Teşekkürler, sabah beş rutini işe yaradı.'],
+        ['h','Büyük bir değer önerisi olarak başlıyorum.']
+      ],
+      reject:[
+        ['c','Bu reddi de bir öğrenme postuna çevireceğim.'],
+        ['a','Kültür uyumunu kaçırdınız, ben not aldım.'],
+        ['c','Teşekkürler, yorumlara ilham olarak yazacağım.']
+      ],
+      ghost:[
+        ['c','Ghosting üzerine güzel bir içerik çıktı.'],
+        ['n','Etiketleyip sorayım mı, ayıp olur mu?']
+      ],
+      round:[
+        ['e','Yeni tur öncesi sabah beş rutinine devam.'],
+        ['s','Bu süreci uzun bir yazıyla özetleyeceğim.']
+      ]
+    },
+    gym:{
+      hire:[
+        ['h','Süper, dolapta protein shake\'e yer var mı?'],
+        ['h','Harika, bu işi de bench gibi kaldırırım.'],
+        ['h','Tamam, sabah antrenmandan sonra direkt gelirim.']
+      ],
+      reject:[
+        ['a','Isınma setiydi zaten, sorun değil.'],
+        ['s','Bacak günümden feragat edip gelmiştim.'],
+        ['c','Ağırlık yetmediyse daha fazla basarım.']
+      ],
+      ghost:[
+        ['c','Dönüş yoksa kardiyo yapmaya gidiyorum.'],
+        ['n','Dinlenme günü sandım, beklemeye devam.']
+      ],
+      round:[
+        ['e','Bu mülakat tekrar seti gibi uzadı.'],
+        ['s','Yine öğle antrenmanına denk gelecek.']
+      ]
+    },
+    insta:{
+      hire:[
+        ['h','Harika, ofiste story çekebilir miyim?'],
+        ['h','Süper, markanızın estetiğini toparlarım.'],
+        ['h','Çok sevindim, hemen bi kahve karesi alırım.']
+      ],
+      reject:[
+        ['a','On iki bin takipçim bunu duyarsa şaşırır.'],
+        ['c','Ofis ışığınız zaten pek iyi değildi.'],
+        ['s','Üç marka iş birliğim var, yetmedi mi?']
+      ],
+      ghost:[
+        ['c','DM\'den yazsam görür müsünüz acaba?'],
+        ['c','Takibi bırakıyorum, dönüş olmadı sonuçta.']
+      ],
+      round:[
+        ['e','Yeni tur için kombin seçmem gerekecek.'],
+        ['s','Bu kadar gel git, kişisel markama zarar.']
+      ]
+    },
+    esnaf:{
+      hire:[
+        ['h','Eyvallah, söz ağızdan çıkar, pazartesi buradayım.'],
+        ['h','Hayırlı olsun, çaylar ilk gün benden.'],
+        ['n','Tamamdır, defteri hesabı düzgün tutarız.']
+      ],
+      reject:[
+        ['c','Canın sağ olsun, nasip kısmet bu işler.'],
+        ['a','Pazarlık bile yapmadan kapıyı kapattınız.'],
+        ['s','Dükkânı bırakıp gelmiştim, sağlık olsun.']
+      ],
+      ghost:[
+        ['c','Haber salın demiştim, ses seda yok.'],
+        ['n','İşler yoğun herhalde, bekleyelim bakalım.']
+      ],
+      round:[
+        ['e','Bu kadar evrak, bu kadar tur ne gerek var?'],
+        ['s','Dükkânda iş birikti, bir an önce bitse.']
+      ]
+    },
+    vardiya:{
+      hire:[
+        ['h','Çok iyi oldu, gece gündüz fark etmez çalışırım.'],
+        ['h','Sağ olun, servis saatini öğreneyim yeter.'],
+        ['n','Anlaştık, çizelgeyi önceden verin lütfen.']
+      ],
+      reject:[
+        ['s','Nöbetten çıkıp gelmiştim, olmadı demek.'],
+        ['c','Canınız sağ olsun, başka vardiyaya bakarım.'],
+        ['s','Yol parası boşa gitti, en çok ona üzüldüm.']
+      ],
+      ghost:[
+        ['s','Telefonum açık kaldı, vardiyada kaçırmadım.'],
+        ['c','Dönüş olmayınca başka yere yazıldım.']
+      ],
+      round:[
+        ['e','Gece vardiyasından sonra yine mi geleceğim?'],
+        ['s','Uyumadan geliyorum, hızlı bitsin bari.']
+      ]
+    },
+    donus:{
+      hire:[
+        ['h','Ara verdikten sonra iyi geldi, teşekkürler.'],
+        ['h','Harika, ritmimi çabuk yakalarım merak etmeyin.'],
+        ['n','Sevindim, eski düzeni özlemişim doğrusu.']
+      ],
+      reject:[
+        ['s','Boşluk yüzünden mi? Dürüstçe söyleyebilirsiniz.'],
+        ['s','Geri dönmek sandığımdan zormuş, üzdü.'],
+        ['c','Anlıyorum, güven kazanmak zaman alıyor.']
+      ],
+      ghost:[
+        ['s','Uzun aradan sonra bu sessizlik ağır geldi.'],
+        ['c','Maili kaçırdım mı diye her gün baktım.']
+      ],
+      round:[
+        ['e','O boşluğu bir daha anlatmak istemiyorum.'],
+        ['s','Yoruluyorum ama vazgeçmek istemiyorum.']
+      ]
+    },
+    freelance:{
+      hire:[
+        ['h','Harika, düzenli fatura kesmeye hasret kalmıştım.'],
+        ['h','Süper, sabit maaş kulağa garip ama güzel.'],
+        ['n','Tamam, mevcut müşterileri devredip başlarım.']
+      ],
+      reject:[
+        ['c','Sorun değil, serbestte zaten devam ederim.'],
+        ['a','Ücretsiz örnek iş istemediniz bari, sağ olun.'],
+        ['c','Bütçe tutmadıysa proje bazlı da çalışırız.']
+      ],
+      ghost:[
+        ['c','Müşteriler gibi siz de kayboldunuz, klasik.'],
+        ['n','Revize gibi sessizlik, alışığım artık.']
+      ],
+      round:[
+        ['e','Bu kadar görüşme faturalı olsaydı zengindim.'],
+        ['s','Yine case study çıkmasın lütfen.']
+      ]
+    },
+    akademik:{
+      hire:[
+        ['h','Teşekkürler, saha deneyimini de merak ediyorum.'],
+        ['h','Sevindim, tezim kadar yoğun değildir umarım.'],
+        ['n','Tamam, literatür taramamı yarın bırakıyorum.']
+      ],
+      reject:[
+        ['c','Tez jürisi kadar sert olmadı, yine de üzdü.'],
+        ['s','Yüksek lisansım burada pek karşılık bulmadı.'],
+        ['c','Anlıyorum, teorik kaldığımı düşündünüz.']
+      ],
+      ghost:[
+        ['c','Danışman hocam gibi cevapsız bıraktınız.'],
+        ['n','Hakem süreci sanırım, aylarca beklerim.']
+      ],
+      round:[
+        ['e','Sözlü savunmaya girer gibi geriliyorum.'],
+        ['s','Bir tur daha, kaynakça getireyim mi?']
+      ]
+    },
+    _:{
+      hire:[
+        ['h','Çok teşekkürler, pazartesi hazır olurum.'],
+        ['h','Sevindim, ekiple tanışmayı bekliyorum.'],
+        ['h','Harika haber, evrakları hemen yollarım.'],
+        ['h','Güzel oldu, yüzünüzü kara çıkarmam.'],
+        ['n','Anlaştık, teklif detayını mailde göreyim.'],
+        ['h','İyi ki gelmişim, çok sağ olun.'],
+        ['h','Süper, bugün güzel geçecek belli oldu.'],
+        ['n','Tamamdır, giriş saatini teyit edersiniz.']
+      ],
+      reject:[
+        ['s','Anlıyorum, vaktiniz için teşekkürler.'],
+        ['c','Kısmet değilmiş, yoluma bakarım.'],
+        ['s','Üzüldüm ama dürüst cevabınız için sağ olun.'],
+        ['c','Yine olmadı, hayırlısı diyelim.'],
+        ['a','En azından nedenini söyleseydiniz keşke.'],
+        ['s','Keşke daha iyi anlatsaydım kendimi.'],
+        ['c','Beklediğim bir sonuçtu aslında.'],
+        ['a','Onca yol geldim, kısa sürdü gerçekten.']
+      ],
+      ghost:[
+        ['c','Dönüş olmadı, yine havuza düştük herhalde.'],
+        ['n','İki gün sonra bir mail daha atarım.'],
+        ['s','Cevap gelmeyince merak edip duruyorum.'],
+        ['c','Klasik İK sessizliği, pek şaşırmadım.'],
+        ['n','Spam kutusuna mı düştü acaba?'],
+        ['s','Olumsuzsa da bir satır yazılabilirmiş.'],
+        ['c','Arayacağız dediniz, bekliyoruz hâlâ.'],
+        ['c','Bekleme odasında kaldık gibi oldu.']
+      ],
+      round:[
+        ['e','Bir tur daha mı? Umarım sonuncudur.'],
+        ['s','Hazırlanmak için tekrar izin alacağım.'],
+        ['e','Bu sefer kiminle görüşeceğim acaba?'],
+        ['s','Süreç biraz uzadı ama bakalım.'],
+        ['e','Aynı soruları tekrar cevaplamam umarım.'],
+        ['s','Yoruldum ama buradan dönmek istemem.'],
+        ['e','Ne kadar sürer bu tur, belli mi?'],
+        ['s','Takvimim uyar, haber bekliyorum.']
+      ]
+    }
+  };
+
+  return function(arch, outcome){
+    var out = (outcome === 'hire' || outcome === 'reject' || outcome === 'ghost' || outcome === 'round') ? outcome : 'reject';
+    var key = (arch && POOL[arch] && POOL[arch][out] && POOL[arch][out].length) ? arch : '_';
+    var list = POOL[key][out];
+    var memKey = key + '|' + out;
+    var prev = last[memKey];
+    var idx = Math.floor(Math.random() * list.length);
+    if(list.length > 1 && idx === prev){
+      idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    }
+    last[memKey] = idx;
+    var pair = list[idx];
+    return { mood: pair[0], line: pair[1] };
+  };
+})();
+
+/* v0.42 iOS uygulama hissi: meta, scroll yönlendirme, rubber-band engeli */
+(function(){
+  'use strict';
+
+  function getApp(){
+    return document.getElementById('app');
+  }
+
+  /* 1. Viewport ve apple-mobile-web-app-capable meta etiketleri */
+  try{
+    var head = document.head || document.getElementsByTagName('head')[0];
+    if(head){
+      var vp = document.querySelector('meta[name="viewport"]');
+      if(!vp){
+        vp = document.createElement('meta');
+        vp.setAttribute('name', 'viewport');
+        head.appendChild(vp);
+      }
+      vp.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover');
+
+      var cap = document.querySelector('meta[name="apple-mobile-web-app-capable"]');
+      if(!cap){
+        cap = document.createElement('meta');
+        cap.setAttribute('name', 'apple-mobile-web-app-capable');
+        cap.setAttribute('content', 'yes');
+        head.appendChild(cap);
+      }
+    }
+  }catch(e){}
+
+  /* 2. window.scrollTo / scroll / scrollBy -> #app */
+  try{
+    var origScrollTo = window.scrollTo;
+    var origScroll = window.scroll;
+    var origScrollBy = window.scrollBy;
+
+    function routeScroll(method, orig, args){
+      var app = getApp();
+      if(!app){
+        if(orig) try{ orig.apply(window, args); }catch(e){}
+        return;
+      }
+      try{
+        if(typeof app[method] === 'function'){
+          app[method].apply(app, args);
+          return;
+        }
+      }catch(e){}
+      try{
+        var a0 = args[0], a1 = args[1];
+        if(a0 && typeof a0 === 'object'){
+          var top = typeof a0.top === 'number' ? a0.top : (method === 'scrollBy' ? 0 : app.scrollTop);
+          var left = typeof a0.left === 'number' ? a0.left : (method === 'scrollBy' ? 0 : app.scrollLeft);
+          if(method === 'scrollBy'){
+            app.scrollTop += top;
+            app.scrollLeft += left;
+          }else{
+            app.scrollTop = top;
+            app.scrollLeft = left;
+          }
+        }else{
+          var x = typeof a0 === 'number' ? a0 : 0;
+          var y = typeof a1 === 'number' ? a1 : 0;
+          if(method === 'scrollBy'){
+            app.scrollLeft += x;
+            app.scrollTop += y;
+          }else{
+            app.scrollLeft = x;
+            app.scrollTop = y;
+          }
+        }
+      }catch(e){}
+    }
+
+    window.scrollTo = function(){ routeScroll('scrollTo', origScrollTo, arguments); };
+    window.scroll = function(){ routeScroll('scrollTo', origScroll, arguments); };
+    window.scrollBy = function(){ routeScroll('scrollBy', origScrollBy, arguments); };
+
+    try{
+      var desc = Object.getOwnPropertyDescriptor(window, 'scrollY');
+      if(!desc || desc.configurable){
+        Object.defineProperty(window, 'scrollY', {
+          configurable:true,
+          get:function(){ var a = getApp(); return a ? a.scrollTop : 0; }
+        });
+      }
+    }catch(e){}
+  }catch(e){}
+
+  /* 3. iOS rubber-band ve pinch-zoom engeli */
+  try{
+    var sx = 0, sy = 0;
+
+    function isInteractiveInput(el){
+      while(el && el.nodeType === 1){
+        var tag = el.tagName;
+        if(tag === 'TEXTAREA' || tag === 'SELECT') return true;
+        if(tag === 'INPUT'){
+          var t = (el.getAttribute('type') || '').toLowerCase();
+          if(t === 'range' || t === 'text' || t === 'number' || t === 'search' || t === 'email' || t === 'password') return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function canScroll(el, dx, dy, horiz){
+      var node = el;
+      while(node && node.nodeType === 1 && node !== document.body && node !== document.documentElement){
+        var st;
+        try{ st = window.getComputedStyle(node); }catch(e){ st = null; }
+        if(st){
+          if(horiz){
+            var ox = st.overflowX;
+            if((ox === 'auto' || ox === 'scroll') && node.scrollWidth > node.clientWidth + 1){
+              if(dx > 0 && node.scrollLeft > 0) return true;
+              if(dx < 0 && node.scrollLeft + node.clientWidth < node.scrollWidth - 1) return true;
+            }
+          }else{
+            var oy = st.overflowY;
+            if((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 1){
+              if(dy > 0 && node.scrollTop > 0) return true;
+              if(dy < 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1) return true;
+            }
+          }
+        }
+        node = node.parentElement;
+      }
+      return false;
+    }
+
+    document.addEventListener('touchstart', function(e){
+      try{
+        if(e.touches && e.touches.length === 1){
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }catch(err){}
+    }, { passive:true });
+
+    document.addEventListener('touchmove', function(e){
+      try{
+        if(e.touches && e.touches.length > 1){
+          if(e.cancelable) e.preventDefault();
+          return;
+        }
+        var target = e.target;
+        if(isInteractiveInput(target)) return;
+        if(!e.touches || e.touches.length !== 1) return;
+
+        var dx = e.touches[0].clientX - sx;
+        var dy = e.touches[0].clientY - sy;
+        var ax = Math.abs(dx);
+        var ay = Math.abs(dy);
+        if(ax < 2 && ay < 2) return;
+
+        var horiz = ax > ay;
+        if(!canScroll(target, dx, dy, horiz)){
+          if(e.cancelable) e.preventDefault();
+        }
+      }catch(err){}
+    }, { passive:false });
+
+    function blockGesture(e){
+      try{ if(e.cancelable) e.preventDefault(); }catch(err){}
+    }
+    document.addEventListener('gesturestart', blockGesture, { passive:false });
+    document.addEventListener('gesturechange', blockGesture, { passive:false });
+    document.addEventListener('gestureend', blockGesture, { passive:false });
+  }catch(e){}
+})();
+
+/* v0.42: iki görünümlü oyun akışı (meet / cv) ve yatay kaydırma */
+let _v42AutoT=null,_v42BubMO=null,_v42Touched=false,_v42SwallowUntil=0;
+
+function v42Cleanup(){
+ clearTimeout(_v42AutoT);_v42AutoT=null;
+ if(_v42BubMO){_v42BubMO.disconnect();_v42BubMO=null}
+}
+
+function v42SetView(v){
+ if(!S||S.screen!='play')return;
+ clearTimeout(_v42AutoT);_v42AutoT=null;
+ S.view=v;
+ if(v=='cv')S.cvSeen=true;
+ const app=$('#app');
+ if(app){app.dataset.view=v;app.scrollTop=0}
+ scrollTo(0,0);
+ const ob=$('#v42open');
+ if(ob)ob.textContent=S.cvSeen?"CV'ye dön":"CV'yi aç";
+ if(v=='cv')v42SyncStrip();
+}
+
+function v42SyncStrip(){
+ const st=$('#v37s');if(!st)return;
+ const b=$('#bub');
+ const said=b?[...b.querySelectorAll('strong')].pop():null;
+ const tx=said?said.textContent.replace(/\s+/g,' ').trim():(b?(([...b.childNodes].filter(n=>n.nodeName!='BUTTON'&&!(n.querySelector&&n.querySelector('button'))).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).pop())||''):'');
+ const txEl=st.querySelector('.st'),ckEl=st.querySelector('.v37c');
+ if(txEl)txEl.textContent=tx.length>80?tx.slice(0,79)+'…':tx;
+ if(ckEl&&typeof clockTxt=='function')ckEl.textContent=clockTxt();
+}
+
+function v42HasModal(){
+ return !!document.querySelector('.shout,.ghm,.dkpop,.how25,.tipc,.pmn,[role="dialog"]');
+}
+
+function v42HintNeeded(){
+ if(!S||S.day!==0)return false;
+ try{return !localStorage.getItem('cvl-swipehint')}catch(_){return false}
+}
+
+function v42DismissHint(){
+ const h=$('#v42hint');if(h)h.remove();
+ try{localStorage.setItem('cvl-swipehint','1')}catch(_){}
+}
+
+function v42InitPlay(c,canQ){
+ v42Cleanup();
+ _v42Touched=false;
+ const app=$('#app');if(!app)return;
+ app.classList.remove('v42busy');
+
+ const st=$('#v37s');
+ if(st){
+  v42SyncStrip();
+  st.onclick=()=>{if(!busy)v42SetView('meet')};
+ }
+
+ const bub=$('#bub');
+ if(bub&&typeof MutationObserver!='undefined'){
+  _v42BubMO=new MutationObserver(v42SyncStrip);
+  _v42BubMO.observe(bub,{childList:true,subtree:true,characterData:true});
+ }
+
+ const ob=$('#v42open');
+ if(ob){
+  ob.onclick=()=>{if(!busy)v42SetView('cv')};
+ }
+
+ const scEl=app.querySelector('.scene');
+ if(scEl){
+  scEl.addEventListener('pointerdown',()=>{_v42Touched=true;clearTimeout(_v42AutoT);_v42AutoT=null},{passive:true});
+ }
+
+ if(S.view=='meet'&&!S.cvSeen&&!busy&&!S.shout&&!(c.sp&&c.spPick==null)){
+  const cid=S.cid;
+  _v42AutoT=setTimeout(()=>{
+   if(!S||S.screen!='play'||S.view!='meet'||S.cid!==cid||busy)return;
+   if(_v42Touched||S.shout||(c.sp&&c.spPick==null)||v42HasModal())return;
+   v42SetView('cv');
+  },2800);
+ }
+
+ const hint=$('#v42hint');
+ if(hint)hint.onclick=v42DismissHint;
+
+ v42BindSwipe(canQ);
+}
+
+function v42BlockedTarget(el,desk){
+ if(el.closest('.tabs,.v36koz,.rchips,[data-uv],input,textarea,select'))return true;
+ let cur=el;
+ while(cur&&cur!==desk){
+  const ox=getComputedStyle(cur).overflowX;
+  if((ox=='auto'||ox=='scroll')&&cur.scrollWidth>cur.clientWidth+1)return true;
+  cur=cur.parentElement;
+ }
+ return false;
+}
+
+function v42BindSwipe(canQ){
+ const desk=document.querySelector('#app .desk'),card=$('#paper');
+ if(!desk||!card)return;
+
+ let pid=null,x0=0,y0=0,dx=0,locked=null,badge=null;
+
+ function ensureBadge(){
+  if(badge&&badge.parentNode===card)return badge;
+  badge=document.createElement('div');
+  badge.id='v42badge';badge.className='v42badge';
+  card.appendChild(badge);
+  return badge;
+ }
+
+ function clearDrag(spring){
+  if(spring){
+   card.style.transition='transform .28s cubic-bezier(.22,1.35,.36,1)';
+   card.style.transform='';
+  }else{
+   card.style.transition='';
+   card.style.transform='';
+  }
+  if(badge){badge.remove();badge=null}
+  pid=null;locked=null;dx=0;
+ }
+
+ desk.addEventListener('click',e=>{
+  if(performance.now()<_v42SwallowUntil){
+   e.stopPropagation();e.preventDefault();_v42SwallowUntil=0;
+  }
+ },true);
+
+ desk.addEventListener('pointerdown',e=>{
+  if(pid!==null||S.screen!='play'||S.view!='cv'||busy||S.shout)return;
+  if(e.pointerType=='mouse'&&e.button!==0)return;
+  if(v42BlockedTarget(e.target,desk))return;
+  pid=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;locked=null;
+ });
+
+ desk.addEventListener('pointermove',e=>{
+  if(e.pointerId!==pid)return;
+  dx=e.clientX-x0;
+  const dy=e.clientY-y0;
+  if(!locked){
+   if(Math.hypot(dx,dy)<12)return;
+   if(Math.abs(dx)>1.6*Math.abs(dy)){
+    locked='h';
+    card.style.transition='none';
+    v42DismissHint();
+    try{desk.setPointerCapture(pid)}catch(_){}
+   }else{
+    locked='v';
+    return;
+   }
+  }
+  if(locked!='h')return;
+  e.preventDefault();
+  const thresh=Math.min(110,desk.clientWidth*0.28);
+  card.style.transform=`translateX(${dx.toFixed(1)}px) rotate(${(dx*0.04).toFixed(2)}deg)`;
+  const b=ensureBadge(),ok=dx>=0;
+  b.textContent=ok?'KABUL':'RET';
+  b.className='v42badge '+(ok?'yes':'no');
+  b.style.opacity=String(Math.min(1,Math.abs(dx)/Math.max(1,thresh)).toFixed(2));
+ });
+
+ function onEnd(e){
+  if(e.pointerId!==pid)return;
+  const wasH=locked=='h',curDx=dx;
+  if(wasH&&Math.abs(curDx)>12)_v42SwallowUntil=performance.now()+400;
+  const thresh=Math.min(110,desk.clientWidth*0.28);
+  if(e.type=='pointerup'&&wasH&&Math.abs(curDx)>=thresh&&!busy&&!S.shout&&S.view=='cv'){
+   clearDrag(false);
+   if(curDx<0){decide('reject')}
+   else{if(canQ)S.quickOffer=true;decide('hire')}
+   return;
+  }
+  clearDrag(wasH);
+ }
+
+ desk.addEventListener('pointerup',onEnd);
+ desk.addEventListener('pointercancel',onEnd);
+}
 
 function start(d){
  if(YNT){CAR.open=SCN.map(z=>z.id);CAR.cash=Math.max(CAR.cash,250000);CAR.pp=Math.max(CAR.pp||0,500);CAR.sp=Math.max(CAR.sp,20);Object.keys(SKT).forEach(k=>CAR.sk[k]=SKT[k].l.length);SHOP.forEach(c=>c.items.forEach(it=>{if(it.k!='ikbot')CAR.own[it.k]=1}))} /* v0.17: yönetici modunda her şey açık */
