@@ -1387,6 +1387,16 @@ button,a,[role="button"]{
  .v42bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
  .v42bar .v42open{min-height:48px;font-size:17px}
 }
+
+/* v0.42b: CV ekranında duraklat ve masaüstü düğmeleri alt şeridin iki ucunda; CV metninin üstüne binmez */
+body:has(#app[data-view=cv]) .acts{padding-left:62px;padding-right:62px}
+body:has(#app[data-view=cv]) .acts div{gap:6px}
+body:has(#app[data-view=cv]) .acts button{min-width:0;padding:0 2px;font-size:15px}
+body:has(#app[data-view=cv]) .dkfab,
+body:has(#app[data-view=cv]) .v21pz{width:46px;height:46px;bottom:calc(16px + env(safe-area-inset-bottom))}
+body:has(#app[data-view=cv]) .dkfab{right:8px}
+body:has(#app[data-view=cv]) .v21pz{left:8px}
+body:has(#app[data-view=cv]) .dkfab svg{width:28px;height:28px}
 </style>
 </head>
 <body>
