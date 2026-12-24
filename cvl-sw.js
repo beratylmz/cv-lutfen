@@ -1,5 +1,5 @@
-// v0.42 web: CV Lütfen çevrimdışı önbelleği. index.html ile aynı klasöre koy (alt klasörde de çalışır, yollar göreli).
-const C='cvl-v42b-web';
+// v0.44 web: CV Lütfen çevrimdışı önbelleği. index.html ile aynı klasöre koy (alt klasörde de çalışır, yollar göreli).
+const C='cvl-v44-web';
 const PRE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

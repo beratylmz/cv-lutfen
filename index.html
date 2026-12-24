@@ -1397,6 +1397,869 @@ body:has(#app[data-view=cv]) .v21pz{width:46px;height:46px;bottom:calc(16px + en
 body:has(#app[data-view=cv]) .dkfab{right:8px}
 body:has(#app[data-view=cv]) .v21pz{left:8px}
 body:has(#app[data-view=cv]) .dkfab svg{width:28px;height:28px}
+body.qk {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fbf3e2;
+  color: #2a1e17;
+  overscroll-behavior: none;
+}
+
+body.qk #app {
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+body.qk .qk-root {
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  background: #fbf3e2;
+  color: #2a1e17;
+}
+
+body.qk .qk-screen {
+  justify-content: center;
+}
+
+body.qk .qk-panel {
+  height: 100%;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px;
+  box-sizing: border-box;
+  background: #fffaf0;
+  border: 3px solid #2a1e17;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #2a1e17;
+  text-align: center;
+}
+
+body.qk .qk-logo-wrap {
+  width: 100%;
+}
+
+body.qk .qk-logo,
+body.qk .qk-over-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 38px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #2a1e17;
+}
+
+body.qk .qk-slogan {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5b4636;
+}
+
+body.qk .qk-hero-face {
+  width: 190px;
+  height: 190px;
+  max-width: 56vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffd24a;
+  border: 3px solid #2a1e17;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 #2a1e17;
+  flex-shrink: 1;
+}
+
+body.qk .qk-hero-face svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.qk .qk-home-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+body.qk .qk-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 3px solid #2a1e17;
+  border-radius: 16px;
+  color: #2a1e17;
+  background: #fffaf0;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 0 #2a1e17;
+  transition: transform 90ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.qk .qk-btn:active {
+  transform: translateY(2px);
+}
+
+body.qk .qk-btn-play {
+  width: 100%;
+  min-height: 62px;
+  font-size: 26px;
+  background: #ffd24a;
+  color: #2a1e17;
+}
+
+body.qk .qk-btn-sub {
+  min-height: 44px;
+  padding: 8px 20px;
+  font-size: 15px;
+  background: #fbf3e2;
+  color: #2a1e17;
+}
+
+body.qk .qk-best-row {
+  font-size: 16px;
+  font-weight: 700;
+  color: #5b4636;
+}
+
+body.qk .qk-best-row strong {
+  color: #2a1e17;
+  font-size: 19px;
+}
+
+body.qk .qk-legal {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #705b4a;
+}
+
+/* Top HUD */
+body.qk .qk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 8px;
+  flex-shrink: 0;
+}
+
+body.qk .qk-hud-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 88px;
+}
+
+body.qk .qk-score {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: #2a1e17;
+}
+
+body.qk .qk-streak {
+  display: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 2px solid #2a1e17;
+  background: #ffd24a;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+body.qk .qk-streak.on {
+  display: inline-block;
+}
+
+body.qk .qk-lives {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.qk .qk-pip {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2.5px solid #2a1e17;
+  background: #fbf3e2;
+  box-sizing: border-box;
+}
+
+body.qk .qk-pip.on {
+  background: #d5432f;
+}
+
+body.qk .qk-quit {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2.5px solid #2a1e17;
+  background: #fffaf0;
+  color: #2a1e17;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 3px 0 #2a1e17;
+}
+
+body.qk .qk-quit:active {
+  transform: translateY(2px);
+}
+
+/* Stage & Cards */
+body.qk .qk-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+body.qk .qk-card {
+  position: absolute;
+  inset: 4px 2px 8px 2px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #fffaf0;
+  border: 3px solid #2a1e17;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #2a1e17;
+  overflow: hidden;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+body.qk .qk-card * {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Face card */
+body.qk .qk-face {
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.qk .qk-co-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2.5px solid #2a1e17;
+  background: #fbf3e2;
+  font-size: 13px;
+  font-weight: 800;
+  max-width: 100%;
+}
+
+body.qk .qk-co-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #2a1e17;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+body.qk .qk-face-art {
+  width: min(260px, 66vw);
+  flex: 1;
+  min-height: 0;
+  max-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+body.qk .qk-face-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.qk .qk-face-meta {
+  width: 100%;
+}
+
+body.qk .qk-name {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+body.qk .qk-role {
+  margin: 4px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #5b4636;
+}
+
+body.qk .qk-line {
+  margin: 0 auto;
+  padding: 10px 12px;
+  background: #fbf3e2;
+  border: 2.5px solid #2a1e17;
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  max-width: 96%;
+}
+
+body.qk .qk-tap-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7a6554;
+}
+
+/* CV card */
+body.qk .qk-cv {
+  padding: 12px 14px 14px;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: grab;
+}
+
+body.qk .qk-tag {
+  position: absolute;
+  top: 66px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 3px solid #2a1e17;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  background: #fffaf0;
+}
+
+body.qk .qk-tag.yes {
+  left: 14px;
+  color: #2f8f5b;
+  border-color: #2f8f5b;
+  transform: rotate(-8deg);
+}
+
+body.qk .qk-tag.no {
+  right: 14px;
+  color: #d5432f;
+  border-color: #d5432f;
+  transform: rotate(8deg);
+}
+
+body.qk .qk-rule-bar {
+  background: #ffd24a;
+  border: 2.5px solid #2a1e17;
+  border-radius: 14px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+body.qk .qk-rule-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4f3a18;
+}
+
+body.qk .qk-rule-txt {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #2a1e17;
+}
+
+body.qk .qk-cv-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+body.qk .qk-cv-ava {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background: #fbf3e2;
+  border: 2.5px solid #2a1e17;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+body.qk .qk-cv-ava svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.qk .qk-cv-id {
+  min-width: 0;
+  flex: 1;
+}
+
+body.qk .qk-cv-name {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 21px;
+  line-height: 1.12;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.qk .qk-cv-sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b4636;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.qk .qk-cv-co {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #5b4636;
+}
+
+body.qk .qk-facts {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+body.qk .qk-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fbf3e2;
+  border: 2.5px solid #2a1e17;
+  border-radius: 14px;
+}
+
+body.qk .qk-fk {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b5442;
+  flex-shrink: 0;
+}
+
+body.qk .qk-fv {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #2a1e17;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* React card */
+body.qk .qk-react {
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.qk .qk-react.ok {
+  background: #edf7f1;
+}
+
+body.qk .qk-react.bad {
+  background: #fceceb;
+}
+
+body.qk .qk-react-badge {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 1.05;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 14px;
+  border: 3px solid #2a1e17;
+  background: #fffaf0;
+}
+
+body.qk .qk-react.ok .qk-react-badge {
+  color: #2f8f5b;
+  border-color: #2f8f5b;
+}
+
+body.qk .qk-react.bad .qk-react-badge {
+  color: #d5432f;
+  border-color: #d5432f;
+}
+
+body.qk .qk-react-art {
+  width: min(220px, 58vw);
+  flex: 1;
+  min-height: 0;
+  max-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.qk .qk-react-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.qk .qk-react-line {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #2a1e17;
+}
+
+body.qk .qk-react-why {
+  margin: 6px 0 0;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2.5px solid #2a1e17;
+  background: #fffaf0;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+/* Footer actions */
+body.qk .qk-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 8px;
+  flex-shrink: 0;
+  transition: opacity 150ms ease;
+}
+
+body.qk .qk-foot.qk-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.qk .qk-no,
+body.qk .qk-yes {
+  min-height: 58px;
+  font-size: 21px;
+  color: #fffaf0;
+}
+
+body.qk .qk-no {
+  background: #d5432f;
+}
+
+body.qk .qk-yes {
+  background: #2f8f5b;
+}
+
+/* Hint overlay */
+body.qk .qk-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2.5px solid #2a1e17;
+  background: #2a1e17;
+  color: #fbf3e2;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Game over */
+body.qk .qk-over {
+  justify-content: space-between;
+}
+
+body.qk .qk-newbest {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2.5px solid #2a1e17;
+  background: #ffd24a;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body.qk .qk-over-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+body.qk .qk-stat {
+  background: #fbf3e2;
+  border: 2.5px solid #2a1e17;
+  border-radius: 14px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.qk .qk-stat span {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #6b5442;
+}
+
+body.qk .qk-stat strong {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+body.qk .qk-miss {
+  width: 100%;
+  background: #fceceb;
+  border: 2.5px solid #2a1e17;
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+body.qk .qk-miss-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d5432f;
+  margin-bottom: 6px;
+}
+
+body.qk .qk-miss-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.qk .qk-miss-ava {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border: 2px solid #2a1e17;
+  border-radius: 12px;
+  background: #fffaf0;
+  overflow: hidden;
+}
+
+body.qk .qk-miss-ava svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.qk .qk-miss-txt {
+  min-width: 0;
+  flex: 1;
+}
+
+body.qk .qk-miss-txt strong {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 16px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+body.qk .qk-miss-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1.5px solid #2a1e17;
+  background: #fffaf0;
+  vertical-align: middle;
+}
+
+body.qk .qk-miss-txt p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #2a1e17;
+}
+
+/* Transitions (transform & opacity only) */
+@keyframes qk-slide-in {
+  from {
+    transform: translateY(38px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+body.qk .qk-in {
+  animation: qk-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.qk .qk-up {
+  transform: translateY(-110%) !important;
+  opacity: 0 !important;
+  transition: transform 240ms ease-in, opacity 220ms ease-in;
+}
+
+body.qk .qk-left {
+  transform: translateX(-125%) rotate(-10deg) !important;
+  opacity: 0 !important;
+  transition: transform 240ms ease-in, opacity 220ms ease-in;
+}
+
+body.qk .qk-right {
+  transform: translateX(125%) rotate(10deg) !important;
+  opacity: 0 !important;
+  transition: transform 240ms ease-in, opacity 220ms ease-in;
+}
+
+/* Compact screens like 375x667 */
+@media (max-height: 700px) {
+  body.qk .qk-panel {
+    padding: 14px;
+    gap: 8px;
+  }
+  body.qk .qk-logo,
+  body.qk .qk-over-title {
+    font-size: 32px;
+  }
+  body.qk .qk-hero-face {
+    width: 155px;
+    height: 155px;
+  }
+  body.qk .qk-btn-play {
+    min-height: 54px;
+    font-size: 23px;
+  }
+  body.qk .qk-face {
+    padding: 10px 12px 10px;
+  }
+  body.qk .qk-face-art {
+    max-height: 205px;
+  }
+  body.qk .qk-cv {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+  body.qk .qk-cv-ava {
+    width: 58px;
+    height: 58px;
+  }
+  body.qk .qk-rule-txt {
+    font-size: 16px;
+  }
+  body.qk .qk-fact {
+    padding: 8px 10px;
+  }
+  body.qk .qk-fv {
+    font-size: 16px;
+  }
+  body.qk .qk-react {
+    padding: 12px;
+  }
+  body.qk .qk-react-art {
+    max-height: 185px;
+  }
+  body.qk .qk-no,
+  body.qk .qk-yes {
+    min-height: 50px;
+    font-size: 19px;
+  }
+}
+
+/* birleştirme düzeltmeleri */
+body.qk #app{width:100%;max-width:none;margin:0;background:#fbf3e2;display:block}
+body.qk .qk-root{width:100%;box-sizing:border-box;margin:0 auto}
+@media (min-height:760px){body.qk .qk-facts{justify-content:flex-start;padding-top:18px;gap:14px}body.qk .qk-fact{min-height:62px}}
+body.qk .qk-fact{align-items:center}
 </style>
 </head>
 <body>
@@ -2280,6 +3143,7 @@ function renderGece(app){
   else newDay(S.day+1)};
 }
 function render(){v42Cleanup();v15FabHide();setTimeout(v20TipCheck,90); /* v0.20 */{const md=document.querySelector('#app .mailday'),wb=md&&md.querySelector('.wbody');v16Sc=wb?{k:md.dataset.k,t:wb.scrollTop}:null} /* v0.16: e-posta kaydırması korunur */ /* v0.15: masaüstü butonu yalnızca oyun ekranında */
+ if(S&&(S.screen=='qhome'||S.screen=='quick')){QK.home();return}
  const _sm={birebir:'cikis',summary:'cikis',aksam:'gece',aksev:'gece'};if(S&&_sm[S.screen])S.screen=_sm[S.screen];
  const app=$('#app');stopClock();if(!S||S.screen!='play')delete app.dataset.view;app.dataset.th=(S.si==null||['menu','shop','skills','home','opts','ach','masa','dres','album','sonsuz','eres'].includes(S.screen)) /* v0.19 */?'':sc().id;app.classList.toggle('gozon',sk('goz',1)||own('kurs_belge'));
  if(S.screen=='shop'){renderShop(app);return}
@@ -2740,7 +3604,7 @@ document.addEventListener('visibilitychange',()=>{if(!S||S.screen!='play'||S.sho
 {const gu=col=>{let p='';for(let k=0;k<6;k++){let d='';for(let x=0;x<=48;x+=1.5){const y=12+Math.sin(x/48*Math.PI*4+k*Math.PI/3)*(5+2*Math.cos(k))*Math.cos(x/48*Math.PI*2+k*.7);d+=(x?' L':'M')+x.toFixed(1)+' '+y.toFixed(2)}p+=`<path d='${d}' fill='none' stroke='${col}' stroke-width='.55' opacity='.75'/>`}return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='24'>${p}</svg>`)}")`};
  document.documentElement.style.setProperty('--gui',gu('#a8873e'));
  const bt=document.getElementById('boilT');let k=0;
- if(bt&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden)bt.setAttribute('seed',String((++k)%3))},140);}
+ if(bt&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('qk'))bt.setAttribute('seed',String((++k)%3))},140);}
 
 
 
@@ -3713,11 +4577,13 @@ function renderHome(app){const L=v19Last();
  app.innerHTML=`<div class="home"><div class="hbg1"></div><div class="hbg2"></div>
  <div class="hlogo"><div class="hav">${v19Hero()}</div><h1>CV <span>Lütfen</span></h1><p>Kapıda kuyruk var. Masada sen.</p></div>
  <nav class="hnav">
+  <button class="hb hb3" id="hquick"><b>Hızlı mod</b><small>Kaydır, geç</small></button>
   <button class="hb hb1" id="hcont" ${L?'':'disabled'}><b>Devam et</b><small>${L?esc(L.name)+' · '+L.day+'. gün sabahı':'Kayıtlı oyun yok'}</small></button>
   <button class="hb hb2" id="hnew"><b>Yeni oyun</b><small>Senaryo seç</small></button>
   ${v20HomeExtra()}
   <button class="hb hb3" id="hopt"><b>Seçenekler</b><small>Görüntü · ses · dil</small></button>
-  </nav>${v20HomeRow()}${v22HomeRow()}<p class="hfoot">Beta 0.42 · Tüm şirketler ve kişiler kurgusaldır.</p></div>`; /* v0.41 */
+  </nav>${v20HomeRow()}${v22HomeRow()}<p class="hfoot">Beta 0.44 · Tüm şirketler ve kişiler kurgusaldır.</p></div>`; /* v0.41 */
+ $('#hquick').onclick=()=>{sfx('pop');QK.home()};
  $('#hcont').onclick=()=>{if(!L)return;v9Resume()};
  $('#hnew').onclick=()=>{sfx('pop');S={screen:'menu',mute:S.mute};render();scrollTo(0,0)};
  $('#hopt').onclick=()=>{sfx('pop');S={screen:'opts',mute:S.mute,optTab:'gor'};render();scrollTo(0,0)};v20HomeBind() /* v0.20 */;v22HomeBind() /* v0.22 */}
@@ -6062,11 +6928,865 @@ function v42BindSwipe(canQ){
  desk.addEventListener('pointercancel',onEnd);
 }
 
+const QD = (() => {
+  const ENG = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+  const JOBS = [
+    ['Frontend Geliştirici', 'Ürün Tasarımcısı', 'Büyüme Uzmanı', 'Backend Geliştirici', 'QA Mühendisi', 'Topluluk Yöneticisi'],
+    ['Mali Müşavir Yardımcısı', 'Satın Alma Uzmanı', 'İnsan Kaynakları Uzmanı', 'İdari İşler Şefi', 'Muhasebe Uzmanı', 'Pazarlama Uzmanı'],
+    ['Arşiv Memuru', 'Evrak Kayıt Uzmanı', 'Yazı İşleri Personeli', 'Dosya Tasnif Uzmanı', 'Kalem Müdürü Yardımcısı', 'İhale Takip Uzmanı'],
+    ['Proje Yöneticisi', 'İş Geliştirme Uzmanı', 'Strateji Analisti', 'Finans Müdürü Yardımcısı', 'Operasyon Lideri', 'Müşteri Başarı Müdürü']
+  ];
+
+  const LINES = [
+    [
+      'Ping-pong turnuvasında namağlup şampiyonum.',
+      'Kodu gece yazarım, kahveyi gündüz içerim.',
+      'Bug bulmam, özelliği yeniden yorumlarım.',
+      'Toplantı kısa sürerse şaşırırım.',
+      'Her işimi önce Slack\'ten bildiririm.',
+      'Yavaş Wi-Fi beni fiziken yıpratıyor.'
+    ],
+    [
+      'Çayı açık, hesabı net severim.',
+      'Aile şirketi havasına hemen alışırım.',
+      'Patronun fıkralarına içten gülerim.',
+      'Krallıktan değil istikrardan yanayım.',
+      'Mesai bitiminde ilk çıkan olmam.',
+      'Excel tablosu görünce duygulanırım.'
+    ],
+    [
+      'Mühür sesini müzik gibi dinlerim.',
+      'Dosya kaybetmem, sadece bekletirim.',
+      'Fotokopi makinesiyle aram çok iyi.',
+      'Onay beklemek benim yaşam tarzım.',
+      'Eksik belgeyi kokusundan tanırım.',
+      'Klasör sırasını bozanı affetmem.'
+    ],
+    [
+      'KPI deyince gözlerim parlıyor.',
+      'Sunumlarım kısa, slayt sayım uzun.',
+      'Global düşünüp öğlene kadar yemek yerim.',
+      'Sinerji kelimesini günde beş kez anarım.',
+      'Takvimim dolu ama verimli görünüyorum.',
+      'Yurt dışı uçuşlarına çantam hazır.'
+    ]
+  ];
+
+  const BAD_REFS = [
+    'Eski müdür: "Geri gelmesin"',
+    'İK notu: "Sürekli kayboluyor"',
+    'Takım lideri: "Uyumsuz biri"',
+    'Eski patron: "Tavsiye etmem"'
+  ];
+
+  const GOOD_REFS = [
+    'Eski müdür: "Gözün kapalı al"',
+    'İK notu: "Çok güvenilir"',
+    'Takım lideri: "İşi sahiplenir"',
+    'Eski patron: "Harika çalışkan"'
+  ];
+
+  const NEUT_REFS = [
+    'Önceki şirketten olumlu not',
+    'İki eski yöneticiden onaylı'
+  ];
+
+  const DEG_OK = [
+    'İktisat',
+    'İşletme',
+    'Bilgisayar Müh.',
+    'Endüstri Müh.',
+    'Makine Müh.',
+    'Maliye'
+  ];
+
+  const DEG_BAD = [
+    'Gastronomi',
+    'Heykel',
+    'Beden Eğitimi',
+    'Tiyatro',
+    'Peyzaj Mimarlığı',
+    'Seramik'
+  ];
+
+  const CERT_OK = [
+    ['AWS Cloud (2026)', 'React Uzmanlık (2026)', 'TypeScript Pro (2026)', 'Docker Temel (2026)'],
+    ['SAP Temel (2026)', 'Excel İleri (2026)'],
+    ['Resmi Yazışma (2026)', 'Arşiv Yönetimi (2026)'],
+    ['PMP Sertifikası (2026)', 'Agile / Scrum (2026)', 'PRINCE2 (2026)', 'PMI-ACP (2026)']
+  ];
+
+  const CERT_BAD = [
+    'Yok',
+    'Süresi dolmuş (2019)',
+    'Kurs yarım kaldı',
+    'Sadece YouTube izlemiş'
+  ];
+
+  const RULES = [
+    [
+      { id: 'exp', text: 'En az 3 yıl deneyim' },
+      { id: 'eng', text: 'İngilizce en az B2' },
+      { id: 'pay', text: 'Maaş 55.000 TL\'yi geçmesin' },
+      { id: 'age', text: 'Yaşıyla deneyimi tutsun' },
+      { id: 'ref', text: 'Referansı kötü olmasın' },
+      { id: 'cert', text: 'Güncel yazılım sertifikası olsun' }
+    ],
+    [
+      { id: 'exp', text: 'En az 4 yıl deneyim' },
+      { id: 'eng', text: 'İngilizce en az B1' },
+      { id: 'pay', text: 'Maaş 50.000 TL\'yi geçmesin' },
+      { id: 'age', text: 'Yaşıyla deneyimi tutsun' },
+      { id: 'ref', text: 'Referansı kötü olmasın' },
+      { id: 'deg', text: 'İİBF veya mühendislik mezunu' }
+    ],
+    [
+      { id: 'exp', text: 'En az 2 yıl deneyim' },
+      { id: 'kpss', text: 'KPSS en az 75 olsun' },
+      { id: 'pay', text: 'Maaş 42.000 TL\'yi geçmesin' },
+      { id: 'age', text: 'Yaşıyla deneyimi tutsun' },
+      { id: 'ref', text: 'Referansı kötü olmasın' },
+      { id: 'city', text: 'Ankara\'da ikamet etsin' }
+    ],
+    [
+      { id: 'exp', text: 'En az 5 yıl deneyim' },
+      { id: 'eng', text: 'İngilizce en az C1' },
+      { id: 'pay', text: 'Maaş 65.000 TL\'yi geçmesin' },
+      { id: 'age', text: 'Yaşıyla deneyimi tutsun' },
+      { id: 'ref', text: 'Referansı kötü olmasın' },
+      { id: 'cert', text: 'Proje yönetimi sertifikası olsun' }
+    ]
+  ];
+
+  const CFG = [
+    { minExp: 3, minEng: 3, maxPay: 55000 },
+    { minExp: 4, minEng: 2, maxPay: 50000 },
+    { minExp: 2, minEng: 1, maxPay: 42000 },
+    { minExp: 5, minEng: 4, maxPay: 65000 }
+  ];
+
+  function clip(s, n) {
+    s = String(s || '').trim();
+    return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+  }
+
+  function pickLine(si, arch) {
+    if (arch && typeof ARCH !== 'undefined' && ARCH[arch] && Array.isArray(ARCH[arch].about)) {
+      const shorts = ARCH[arch].about.filter(x => x && x.length <= 70);
+      if (shorts.length && Math.random() < 0.6) return R(shorts);
+    }
+    return clip(R(LINES[si] || LINES[0]), 70);
+  }
+
+  function rules(si) {
+    const idx = Math.max(0, Math.min(RULES.length - 1, si | 0));
+    return RULES[idx].map(r => ({ id: r.id, text: r.text }));
+  }
+
+  function make(si, ok, rule) {
+    const idx = Math.max(0, Math.min(RULES.length - 1, si | 0));
+    const cfg = CFG[idx];
+    const rObj = rule || RULES[idx][0];
+    const rid = rObj.id;
+
+    const g = Math.random() < 0.5 ? 'm' : 'f';
+    const name = R(g === 'm' ? FNM : FNF) + ' ' + R(LN);
+    const seed = name + '|' + ri(1000, 99999);
+    const arch = typeof archOf === 'function' ? archOf(seed, g) : null;
+    const job = R(JOBS[idx]);
+
+    let age = ri(24, 42);
+    let exp = Math.min(age - 18, ri(cfg.minExp, cfg.minExp + 5));
+    if (exp < cfg.minExp) {
+      age = 18 + cfg.minExp + ri(1, 10);
+      exp = ri(cfg.minExp, Math.min(age - 18, cfg.minExp + 5));
+    }
+
+    let engIdx = ri(cfg.minEng, ENG.length - 1);
+    let pay = Math.round((cfg.maxPay - ri(3000, 14000)) / 1000) * 1000;
+    if (pay < 28000) pay = 28000;
+
+    const otherCity = () => {
+      const pool = CITY.filter(c => c !== 'Ankara');
+      return pool.length ? R(pool) : 'İzmir';
+    };
+
+    let row4 = { k: 'Şehir', v: clip(R(CITY), 34) };
+    if (rid === 'ref') row4 = { k: 'Referans', v: clip(R(GOOD_REFS), 34) };
+    else if (rid === 'cert') row4 = { k: 'Sertifika', v: clip(R(CERT_OK[idx]), 34) };
+    else if (rid === 'deg') row4 = { k: 'Bölüm', v: clip(R(DEG_OK), 34) };
+    else if (rid === 'kpss') row4 = { k: 'KPSS', v: ri(76, 94) + ' puan' };
+    else if (rid === 'city') row4 = { k: 'Şehir', v: 'Ankara' };
+    else if (rid === 'exp' || rid === 'age') row4 = { k: 'Üniversite', v: clip(R(UNI), 34) };
+    else if (rid === 'eng') row4 = { k: 'Referans', v: clip(R(NEUT_REFS), 34) };
+    else if (rid === 'pay') row4 = { k: 'Sertifika', v: clip(R(CERT_OK[idx]), 34) };
+
+    let why = 'Şartı tam sağlıyordu';
+
+    if (!ok) {
+      if (rid === 'exp') {
+        exp = ri(0, Math.max(0, cfg.minExp - 1));
+        age = Math.max(age, 18 + exp + ri(1, 8));
+        why = `Deneyimi ${exp} yıldı, ${cfg.minExp} isteniyordu`;
+      } else if (rid === 'eng') {
+        engIdx = ri(0, Math.max(0, cfg.minEng - 1));
+        why = `İngilizcesi ${ENG[engIdx]} idi, ${ENG[cfg.minEng]} isteniyordu`;
+      } else if (rid === 'pay') {
+        pay = Math.round((cfg.maxPay + ri(5000, 22000)) / 1000) * 1000;
+        why = `Maaş beklentisi ${tl(pay)}, üst sınır ${tl(cfg.maxPay)}`;
+      } else if (rid === 'age') {
+        age = ri(20, 24);
+        const maxPossible = age - 18;
+        exp = maxPossible + ri(2, 5);
+        why = `${age} yaşında ${exp} yıl deneyim olmaz`;
+      } else if (rid === 'ref') {
+        const bad = R(BAD_REFS);
+        row4 = { k: 'Referans', v: clip(bad, 34) };
+        why = 'Referansı açıkça olumsuzdu';
+      } else if (rid === 'cert') {
+        const bad = R(CERT_BAD);
+        row4 = { k: 'Sertifika', v: clip(bad, 34) };
+        why = 'Geçerli bir sertifikası yoktu';
+      } else if (rid === 'deg') {
+        const bad = R(DEG_BAD);
+        row4 = { k: 'Bölüm', v: clip(bad, 34) };
+        why = `${bad} mezunu, İİBF/mühendislik şarttı`;
+      } else if (rid === 'kpss') {
+        const score = ri(58, 72);
+        row4 = { k: 'KPSS', v: `${score} puan` };
+        why = `KPSS puanı ${score}, en az 75 isteniyordu`;
+      } else if (rid === 'city') {
+        const c = otherCity();
+        row4 = { k: 'Şehir', v: clip(c, 34) };
+        why = `${c} şehrindeydi, Ankara şarttı`;
+      }
+    }
+
+    const L = look(g, SCN[idx].tops, age, seed, arch);
+    const line = pickLine(idx, arch);
+    const facts = [
+      { k: 'Deneyim', v: `${exp} yıl` },
+      { k: 'İngilizce', v: ENG[engIdx] },
+      { k: 'Maaş', v: tl(pay) },
+      row4
+    ];
+
+    return { name, age, job, arch, L, line, facts, ok: !!ok, why, rule: { id: rObj.id, text: rObj.text } };
+  }
+
+  return { rules, make };
+})();
+
+const QV = (() => {
+  function livesHtml(n) {
+    let out = '';
+    for (let i = 0; i < 3; i++) {
+      out += `<span class="qk-pip${i < n ? ' on' : ''}" aria-hidden="true"></span>`;
+    }
+    return out;
+  }
+
+  function home({ best = 0 } = {}) {
+    const face = bust(look('f', ['blouse'], 25, 'me-f'), 'h');
+    return `
+      <div class="qk-root qk-screen">
+        <div class="qk-panel qk-home">
+          <div class="qk-logo-wrap">
+            <h1 class="qk-logo">CV Lütfen</h1>
+            <p class="qk-slogan">Kaydır, karar ver, şirketi kurtar.</p>
+          </div>
+          <div class="qk-hero-face">${face}</div>
+          <div class="qk-home-actions">
+            <button type="button" class="qk-btn qk-btn-play" data-q="play">Oyna</button>
+            <div class="qk-best-row">Rekor: <strong>${esc(best)}</strong></div>
+            <button type="button" class="qk-btn qk-btn-sub" data-q="long">Uzun mod</button>
+          </div>
+          <p class="qk-legal">Beta 0.44 · Tüm şirketler ve kişiler kurgusaldır.</p>
+        </div>
+      </div>`;
+  }
+
+  function game() {
+    return `
+      <div class="qk-root">
+        <header class="qk-top">
+          <div class="qk-hud-left">
+            <span class="qk-streak" data-h="streak"></span>
+            <span class="qk-score" data-h="score">0</span>
+          </div>
+          <div class="qk-lives" data-h="lives" aria-label="Can">${livesHtml(3)}</div>
+          <button type="button" class="qk-quit" data-q="quit" aria-label="Çık">×</button>
+        </header>
+        <main class="qk-stage"></main>
+        <footer class="qk-foot">
+          <button type="button" class="qk-btn qk-no" data-q="no">RET</button>
+          <button type="button" class="qk-btn qk-yes" data-q="yes">İŞE AL</button>
+        </footer>
+      </div>`;
+  }
+
+  function hud(rootEl, { streak = 0, score = 0, lives = 3 } = {}) {
+    if (!rootEl) return;
+    const st = rootEl.querySelector('[data-h="streak"]');
+    const sc = rootEl.querySelector('[data-h="score"]');
+    const lv = rootEl.querySelector('[data-h="lives"]');
+    if (st) {
+      if (streak >= 2) {
+        st.textContent = `x${streak}`;
+        st.classList.add('on');
+      } else {
+        st.textContent = '';
+        st.classList.remove('on');
+      }
+    }
+    if (sc) sc.textContent = String(score);
+    if (lv) lv.innerHTML = livesHtml(lives);
+  }
+
+  function face(c, company) {
+    const coColor = company && company.color ? company.color : '#2a1e17';
+    const coName = company && company.name ? company.name : '';
+    return `
+      <article class="qk-card qk-face">
+        <div class="qk-co-pill" style="border-color:${esc(coColor)}">
+          <span class="qk-co-dot" style="background:${esc(coColor)}"></span>
+          <span>${esc(coName)}</span>
+        </div>
+        <div class="qk-face-art">${bust(c.L, 'n')}</div>
+        <div class="qk-face-meta">
+          <h2 class="qk-name">${esc(c.name)}</h2>
+          <p class="qk-role">${esc(c.age)} · ${esc(c.job)}</p>
+          <p class="qk-line">"${esc(c.line)}"</p>
+        </div>
+        <div class="qk-tap-hint">Devam için dokun</div>
+      </article>`;
+  }
+
+  function cv(c, company) {
+    const coColor = company && company.color ? company.color : '#2a1e17';
+    const coName = company && company.name ? company.name : '';
+    const rows = (c.facts || []).map(f => `
+      <div class="qk-fact">
+        <span class="qk-fk">${esc(f.k)}</span>
+        <span class="qk-fv">${esc(f.v)}</span>
+      </div>`).join('');
+    return `
+      <article class="qk-card qk-cv">
+        <span class="qk-tag yes">İŞE AL</span>
+        <span class="qk-tag no">RET</span>
+        <div class="qk-rule-bar">
+          <span class="qk-rule-lbl">Bugün aranan</span>
+          <strong class="qk-rule-txt">${esc(c.rule ? c.rule.text : '')}</strong>
+        </div>
+        <div class="qk-cv-head">
+          <div class="qk-cv-ava">${bust(c.L, 'n')}</div>
+          <div class="qk-cv-id">
+            <h2 class="qk-cv-name">${esc(c.name)}</h2>
+            <p class="qk-cv-sub">${esc(c.age)} · ${esc(c.job)}</p>
+            <p class="qk-cv-co"><span class="qk-co-dot" style="background:${esc(coColor)}"></span>${esc(coName)}</p>
+          </div>
+        </div>
+        <div class="qk-facts">${rows}</div>
+      </article>`;
+  }
+
+  function react({ c, mood = 'n', line = '', correct = true, why = '', gain = 0 } = {}) {
+    const cls = correct ? 'ok' : 'bad';
+    const title = correct ? `DOĞRU +${gain}` : 'YANLIŞ';
+    return `
+      <article class="qk-card qk-react ${cls}">
+        <div class="qk-react-badge">${esc(title)}</div>
+        <div class="qk-react-art">${bust(c.L, mood)}</div>
+        <p class="qk-react-line">${line ? `"${esc(line)}"` : ''}</p>
+        <p class="qk-react-why">${esc(why)}</p>
+      </article>`;
+  }
+
+  function over({ score = 0, best = 0, newBest = false, count = 0, mistake = null } = {}) {
+    const missHtml = mistake && mistake.c ? `
+      <div class="qk-miss">
+        <div class="qk-miss-lbl">En komik hata</div>
+        <div class="qk-miss-row">
+          <div class="qk-miss-ava">${bust(mistake.c.L, mistake.hired ? 'h' : 's')}</div>
+          <div class="qk-miss-txt">
+            <strong>${esc(mistake.c.name)}</strong>
+            <span class="qk-miss-tag">${mistake.hired ? 'İşe aldın' : 'Reddettin'}</span>
+            <p>${esc(mistake.c.why)}</p>
+          </div>
+        </div>
+      </div>` : '';
+
+    return `
+      <div class="qk-root qk-screen">
+        <div class="qk-panel qk-over">
+          <h1 class="qk-over-title">Tur Bitti</h1>
+          ${newBest ? '<div class="qk-newbest">Yeni rekor!</div>' : ''}
+          <div class="qk-over-stats">
+            <div class="qk-stat"><span>Puan</span><strong>${esc(score)}</strong></div>
+            <div class="qk-stat"><span>Rekor</span><strong>${esc(best)}</strong></div>
+            <div class="qk-stat"><span>Aday</span><strong>${esc(count)}</strong></div>
+          </div>
+          ${missHtml}
+          <div class="qk-home-actions">
+            <button type="button" class="qk-btn qk-btn-play" data-q="play">Tekrar</button>
+            <button type="button" class="qk-btn qk-btn-sub" data-q="home">Ana ekran</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function hint() {
+    return `<div class="qk-hint">← ret · işe al →</div>`;
+  }
+
+  return { home, game, hud, face, cv, react, over, hint };
+})();
+
+const QK = (() => {
+  const STORE_KEY = 'cvl-quick-1';
+  const timers = new Set();
+
+  let phase = 'idle'; // 'idle' | 'face' | 'cv' | 'react' | 'over'
+  let locked = false;
+  let canSkipReact = false;
+  let round = null;
+  let current = null;
+  let rule = null;
+  let lastOk = null;
+  let okRun = 0;
+
+  let stageEl = null;
+  let footEl = null;
+  let faceEl = null;
+  let cvEl = null;
+  let reactEl = null;
+
+  function after(ms, fn) {
+    const id = setTimeout(() => {
+      timers.delete(id);
+      fn();
+    }, ms);
+    timers.add(id);
+    return id;
+  }
+
+  function clearTimers() {
+    timers.forEach(id => clearTimeout(id));
+    timers.clear();
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          return {
+            best: Number(d.best) || 0,
+            hint: Boolean(d.hint),
+            plays: Number(d.plays) || 0
+          };
+        }
+      }
+    } catch (_) {}
+    return { best: 0, hint: false, plays: 0 };
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        best: Number(data.best) || 0,
+        hint: Boolean(data.hint),
+        plays: Number(data.plays) || 0
+      }));
+    } catch (_) {}
+  }
+
+  function makeEl(html) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = html.trim();
+    return wrap.firstElementChild;
+  }
+
+  function removeLater(el, ms) {
+    if (!el) return;
+    after(ms, () => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
+  function updateHud() {
+    const root = $('.qk-root') || $('#app');
+    if (root && round) {
+      QV.hud(root, { streak: round.streak, score: round.score, lives: round.lives });
+    }
+  }
+
+  function nextCandidate() {
+    if (phase === 'idle' || !round) return;
+    const si = (round.startSi + Math.floor(round.count / 5)) % 4;
+    if (round.count % 5 === 0 || !rule || S.si !== si) {
+      rule = R(QD.rules(si));
+    }
+    S.si = si;
+
+    let ok = Math.random() < 0.5;
+    if (okRun >= 3) ok = !lastOk;
+    okRun = (ok === lastOk) ? okRun + 1 : 1;
+    lastOk = ok;
+
+    current = QD.make(si, ok, rule);
+    phase = 'face';
+    locked = true;
+    canSkipReact = false;
+
+    if (footEl) footEl.classList.add('qk-off');
+    faceEl = makeEl(QV.face(current, SCN[si]));
+    faceEl.classList.add('qk-in');
+    stageEl.appendChild(faceEl);
+    sfx('paper');
+
+    after(1600, () => {
+      if (phase === 'face') showCV();
+    });
+  }
+
+  function showCV() {
+    if (phase !== 'face' || !stageEl || !current) return;
+    clearTimers();
+    phase = 'cv';
+    locked = false;
+
+    const oldFace = faceEl;
+    faceEl = null;
+
+    cvEl = makeEl(QV.cv(current, SCN[S.si]));
+    cvEl.classList.add('qk-in');
+    stageEl.appendChild(cvEl);
+    if (footEl) footEl.classList.remove('qk-off');
+
+    const st = loadStore();
+    if (!st.hint && !stageEl.querySelector('.qk-hint')) {
+      stageEl.appendChild(makeEl(QV.hint()));
+    }
+
+    if (oldFace) {
+      oldFace.classList.remove('qk-in');
+      oldFace.classList.add('qk-up');
+      removeLater(oldFace, 260);
+    }
+  }
+
+  function clearHint() {
+    if (!stageEl) return;
+    const h = stageEl.querySelector('.qk-hint');
+    if (h && h.parentNode) h.parentNode.removeChild(h);
+    const st = loadStore();
+    if (!st.hint) {
+      st.hint = true;
+      saveStore(st);
+    }
+  }
+
+  function setTagOpacity(card, dx, thresh) {
+    if (!card) return;
+    const yesTag = card.querySelector('.qk-tag.yes');
+    const noTag = card.querySelector('.qk-tag.no');
+    if (yesTag) yesTag.style.opacity = dx > 0 ? String(Math.min(1, dx / thresh)) : '0';
+    if (noTag) noTag.style.opacity = dx < 0 ? String(Math.min(1, -dx / thresh)) : '0';
+  }
+
+  function decide(yes) {
+    if (phase !== 'cv' || locked || !current || !round) return;
+    locked = true;
+    clearTimers();
+    clearHint();
+
+    const c = current;
+    const correct = (yes && c.ok) || (!yes && !c.ok);
+    let gain = 0;
+
+    if (correct) {
+      round.streak += 1;
+      gain = 10 * Math.min(round.streak, 5);
+      round.score += gain;
+      sfx('ding');
+    } else {
+      round.streak = 0;
+      round.lives -= 1;
+      sfx('buzz');
+      if (!round.mistake || (!round.mistake.hired && yes)) {
+        round.mistake = { c, hired: yes };
+      }
+    }
+    round.count += 1;
+    updateHud();
+
+    if (cvEl) {
+      cvEl.style.transition = '';
+      cvEl.style.transform = '';
+      setTagOpacity(cvEl, 0, 1);
+      cvEl.classList.remove('qk-in');
+      cvEl.classList.add(yes ? 'qk-right' : 'qk-left');
+      removeLater(cvEl, 260);
+      cvEl = null;
+    }
+
+    if (footEl) footEl.classList.add('qk-off');
+
+    const rx = v42React(c.arch, yes ? 'hire' : 'reject');
+    reactEl = makeEl(QV.react({
+      c,
+      mood: rx.mood,
+      line: rx.line,
+      correct,
+      why: c.why,
+      gain
+    }));
+    reactEl.classList.add('qk-in');
+    stageEl.appendChild(reactEl);
+
+    phase = 'react';
+    canSkipReact = false;
+    after(400, () => {
+      if (phase === 'react') canSkipReact = true;
+    });
+    after(1300, () => {
+      if (phase === 'react') finishReact();
+    });
+  }
+
+  function finishReact() {
+    if (phase !== 'react' || !round) return;
+    clearTimers();
+    canSkipReact = false;
+
+    if (round.lives <= 0) {
+      showOver();
+      return;
+    }
+
+    if (reactEl) {
+      reactEl.classList.remove('qk-in');
+      reactEl.classList.add('qk-up');
+      removeLater(reactEl, 260);
+      reactEl = null;
+    }
+
+    nextCandidate();
+  }
+
+  function showOver() {
+    phase = 'over';
+    S = { screen: 'qover', mute: S && S.mute };
+
+    const st = loadStore();
+    const newBest = round.score > st.best;
+    const best = Math.max(round.score, st.best);
+    saveStore({ best, hint: st.hint, plays: st.plays + 1 });
+
+    const app = $('#app');
+    app.innerHTML = QV.over({
+      score: round.score,
+      best,
+      newBest,
+      count: round.count,
+      mistake: round.mistake
+    });
+
+    const playBtn = app.querySelector('[data-q="play"]');
+    const homeBtn = app.querySelector('[data-q="home"]');
+    if (playBtn) playBtn.addEventListener('click', () => QK.start());
+    if (homeBtn) homeBtn.addEventListener('click', () => QK.home());
+  }
+
+  function bindStage() {
+    let dragging = false;
+    let pointerId = null;
+    let startX = 0;
+    let startT = 0;
+    let dx = 0;
+
+    function getThresh() {
+      return Math.min(100, (stageEl.clientWidth || 375) * 0.26);
+    }
+
+    function springBack() {
+      if (!cvEl) return;
+      cvEl.style.transition = 'transform 0.22s ease-out';
+      cvEl.style.transform = '';
+      setTagOpacity(cvEl, 0, 1);
+    }
+
+    stageEl.addEventListener('pointerdown', e => {
+      if (phase !== 'cv' || locked || !cvEl || e.isPrimary === false) return;
+      dragging = true;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startT = Date.now();
+      dx = 0;
+      cvEl.classList.remove('qk-in');
+      cvEl.style.transition = 'none';
+      try { stageEl.setPointerCapture(pointerId); } catch (_) {}
+    });
+
+    stageEl.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== pointerId || phase !== 'cv' || !cvEl) return;
+      dx = e.clientX - startX;
+      cvEl.style.transform = `translateX(${dx}px) rotate(${(dx * 0.05).toFixed(2)}deg)`;
+      setTagOpacity(cvEl, dx, getThresh());
+    });
+
+    stageEl.addEventListener('pointerup', e => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false;
+      try { stageEl.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null;
+
+      if (phase !== 'cv' || locked) return;
+      const dt = Math.max(1, Date.now() - startT);
+      const vx = Math.abs(dx) / dt;
+      const thresh = getThresh();
+      if (Math.abs(dx) >= thresh || (vx > 0.5 && Math.abs(dx) > 40)) {
+        decide(dx > 0);
+      } else {
+        springBack();
+      }
+    });
+
+    stageEl.addEventListener('pointercancel', e => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      dragging = false;
+      try { stageEl.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null;
+      springBack();
+    });
+
+    stageEl.addEventListener('click', () => {
+      if (phase === 'face') showCV();
+      else if (phase === 'react' && canSkipReact) finishReact();
+    });
+  }
+
+  function home() {
+    clearTimers();
+    phase = 'idle';
+    round = null;
+    current = null;
+    stageEl = footEl = faceEl = cvEl = reactEl = null;
+
+    S = { screen: 'qhome', mute: S && S.mute };
+    document.body.classList.add('qk');
+
+    const st = loadStore();
+    const app = $('#app');
+    app.innerHTML = QV.home({ best: st.best });
+
+    const playBtn = app.querySelector('[data-q="play"]');
+    const longBtn = app.querySelector('[data-q="long"]');
+    if (playBtn) playBtn.addEventListener('click', () => QK.start());
+    if (longBtn) {
+      longBtn.addEventListener('click', () => {
+        QK.stop();
+        S = { screen: 'home', mute: S && S.mute };
+        render();
+      });
+    }
+  }
+
+  function start() {
+    clearTimers();
+    document.body.classList.add('qk');
+    sfx('pop');
+
+    const st = loadStore();
+    const startSi = st.plays % 4;
+    round = {
+      score: 0,
+      streak: 0,
+      lives: 3,
+      count: 0,
+      mistake: null,
+      startSi
+    };
+    rule = null;
+    lastOk = null;
+    okRun = 0;
+    faceEl = cvEl = reactEl = null;
+
+    S = { screen: 'quick', mute: S && S.mute, si: startSi };
+
+    const app = $('#app');
+    app.innerHTML = QV.game();
+    stageEl = app.querySelector('.qk-stage');
+    footEl = app.querySelector('.qk-foot');
+
+    const quitBtn = app.querySelector('[data-q="quit"]');
+    const yesBtn = app.querySelector('[data-q="yes"]');
+    const noBtn = app.querySelector('[data-q="no"]');
+    if (quitBtn) quitBtn.addEventListener('click', () => QK.home());
+    if (yesBtn) yesBtn.addEventListener('click', () => decide(true));
+    if (noBtn) noBtn.addEventListener('click', () => decide(false));
+
+    bindStage();
+    updateHud();
+    phase = 'face';
+    nextCandidate();
+  }
+
+  function stop() {
+    clearTimers();
+    phase = 'idle';
+    locked = false;
+    canSkipReact = false;
+    round = null;
+    current = null;
+    stageEl = footEl = faceEl = cvEl = reactEl = null;
+    document.body.classList.remove('qk');
+  }
+
+  function key(e) {
+    if (!e || !S) return;
+    if (S.screen === 'qhome' || S.screen === 'qover') {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        QK.start();
+      }
+      return;
+    }
+    if (S.screen !== 'quick') return;
+    if (e.key === 'ArrowRight' && phase === 'cv' && !locked) {
+      e.preventDefault();
+      decide(true);
+    } else if (e.key === 'ArrowLeft' && phase === 'cv' && !locked) {
+      e.preventDefault();
+      decide(false);
+    } else if (e.key === 'Enter') {
+      if (phase === 'face') {
+        e.preventDefault();
+        showCV();
+      } else if (phase === 'react' && canSkipReact) {
+        e.preventDefault();
+        finishReact();
+      }
+    }
+  }
+
+  return { home, start, stop, key };
+})();
+
+/* v0.44: Hızlı modu ana koda bağlar */
+{const h=QK.home,st=QK.stop;
+ QK.home=function(){if(v18Obs){v18Obs.disconnect();v18Obs=null}const a=$('#app');delete a.dataset.view;a.dataset.th='';return h.apply(QK,arguments)};
+ QK.stop=function(){const r=st.apply(QK,arguments);v18Watch();return r};
+ addEventListener('keydown',e=>{if(S&&(S.screen=='quick'||S.screen=='qhome'))QK.key(e)});}
+
 function start(d){
  if(YNT){CAR.open=SCN.map(z=>z.id);CAR.cash=Math.max(CAR.cash,250000);CAR.pp=Math.max(CAR.pp||0,500);CAR.sp=Math.max(CAR.sp,20);Object.keys(SKT).forEach(k=>CAR.sk[k]=SKT[k].l.length);SHOP.forEach(c=>c.items.forEach(it=>{if(it.k!='ikbot')CAR.own[it.k]=1}))} /* v0.17: yönetici modunda her şey açık */
  lgBoot(); // v0.10
  v18Watch(); /* v0.18: özgün düğmeler */
- S=d&&d.screen?d:{screen:'home'}; /* v0.19: yeni ana menü */{const _sm={birebir:'cikis',summary:'cikis',aksam:'gece',aksev:'gece'};if(_sm[S.screen])S.screen=_sm[S.screen]}v19ApplyOpt();busy=false;
+ S=d&&d.screen?d:{screen:'qhome'}; /* v0.19: yeni ana menü */{const _sm={birebir:'cikis',summary:'cikis',aksam:'gece',aksev:'gece'};if(_sm[S.screen])S.screen=_sm[S.screen]}v19ApplyOpt();busy=false;
  window.claude?.hot?.snapshot?.(()=>S);
  render();
 }
